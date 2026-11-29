@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="lang-en">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,7 +20,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:site_name" content="Danil Makarov">
 
 <!-- Twitter -->
@@ -37,7 +36,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-<!-- Bootstrap: js-flag, theme, language — до первой отрисовки, чтобы не было FOUC -->
+<!-- Bootstrap: js-flag и тема — до первой отрисовки, чтобы не было FOUC -->
 <script>
   (function(){
     var d = document.documentElement;
@@ -47,16 +46,6 @@
       if(!t){ t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
       d.setAttribute('data-theme', t);
     }catch(e){ d.setAttribute('data-theme','dark'); }
-    try{
-      var l = localStorage.getItem('dm-lang');
-      if(l !== 'ru' && l !== 'en'){ l = 'en'; }
-      d.classList.remove('lang-ru','lang-en');
-      d.classList.add('lang-' + l);
-      d.lang = l;
-      document.title = (l === 'ru')
-        ? 'Danil Makarov — внедрение и интеграции, L3'
-        : 'Danil Makarov — Implementation & Integration Engineer';
-    }catch(e){}
   })();
 </script>
 
@@ -120,8 +109,6 @@
   ::selection{background:var(--chip);color:var(--chip-ink)}
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
-  [data-lang]{display:none}
-  html.lang-ru [data-lang="ru"],html.lang-en [data-lang="en"]{display:revert}
 
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
   .wrap.wide{max-width:var(--wide)}
@@ -137,7 +124,7 @@
     box-shadow:0 0 0 4px color-mix(in srgb,var(--chip) 22%,transparent)}
   .brand b{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-.01em;color:var(--ink)}
   .brand small{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.04em;display:none}
-  @media(min-width:560px){html.lang-ru .brand small[data-lang="ru"],html.lang-en .brand small[data-lang="en"]{display:inline}}
+  @media(min-width:560px){.brand small{display:inline}}
 
   .topnav{display:none;gap:26px;margin-left:auto;margin-right:8px}
   @media(min-width:880px){.topnav{display:flex}}
@@ -154,12 +141,6 @@
   .top-cta svg{width:14px;height:14px;flex-shrink:0}
   @media(min-width:880px){.top-cta{display:none}} /* на десктопе есть пункт «Контакт» в навигации */
   @media(max-width:479px){.top-cta span{display:none}.top-cta{padding:8px 10px}}
-  .lang-toggle{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;
-    font-family:var(--mono);font-size:12px;font-weight:500}
-  .lang-toggle button{background:transparent;border:0;cursor:pointer;padding:6px 12px;color:var(--ink-2);
-    letter-spacing:.05em;transition:background .2s,color .2s;font:inherit}
-  .lang-toggle button.is-active{background:var(--ink);color:var(--bg)}
-  .lang-toggle button:not(.is-active):hover{color:var(--ink)}
   .theme-toggle{width:36px;height:34px;border:1px solid var(--line-2);border-radius:10px;background:transparent;
     cursor:pointer;color:var(--ink-2);display:grid;place-items:center;transition:color .2s,border-color .2s,background .2s}
   .theme-toggle:hover{color:var(--ink);border-color:var(--accent)}
@@ -208,7 +189,7 @@
     letter-spacing:.02em;padding-top:26px;border-top:1px solid var(--line)}
   .hero-meta b{color:var(--ink);font-weight:500}
   .hero-meta span,.creds span{align-items:center;gap:8px}
-  .hero-meta span:not([data-lang]),.creds span:not([data-lang]),html.lang-ru .hero-meta span[data-lang="ru"],html.lang-en .hero-meta span[data-lang="en"],html.lang-ru .creds span[data-lang="ru"],html.lang-en .creds span[data-lang="en"]{display:inline-flex}
+  .hero-meta span,.creds span{display:inline-flex}
   .hero-meta svg,.creds svg{width:14px;height:14px;color:var(--accent);flex-shrink:0}
 
   /* spec card */
@@ -377,24 +358,20 @@
     <a class="brand" href="#top" aria-label="Danil Makarov">
       <span class="dot"></span>
       <b>Danil Makarov</b>
-      <small data-lang="ru">внедрение · интеграции</small><small data-lang="en">implementation · integrations</small>
+      <small>implementation · integrations</small>
     </a>
     <nav class="topnav" aria-label="Sections">
-      <a href="#work"><span data-lang="ru">Работы</span><span data-lang="en">Work</span></a>
-      <a href="#experience"><span data-lang="ru">Опыт</span><span data-lang="en">Experience</span></a>
-      <a href="#process"><span data-lang="ru">Подход</span><span data-lang="en">How I work</span></a>
-      <a href="#stack"><span data-lang="ru">Стек</span><span data-lang="en">Stack</span></a>
-      <a href="#contact"><span data-lang="ru">Контакт</span><span data-lang="en">Contact</span></a>
+      <a href="#work"><span>Work</span></a>
+      <a href="#experience"><span>Experience</span></a>
+      <a href="#process"><span>How I work</span></a>
+      <a href="#stack"><span>Stack</span></a>
+      <a href="#contact"><span>Contact</span></a>
     </nav>
     <div class="controls">
       <a class="top-cta" href="./Danil_Makarov_Resume.pdf" id="cta-resume-1">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-        <span data-lang="ru">Резюме</span><span data-lang="en">Resume</span>
+        <span>Resume</span>
       </a>
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button data-set-lang="en" aria-pressed="true">EN</button>
-        <button data-set-lang="ru" aria-pressed="false">RU</button>
-      </div>
       <button class="theme-toggle" id="theme-btn" aria-label="Toggle theme" title="Theme">
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"/></svg>
@@ -412,35 +389,35 @@
         <div class="hero-text">
           <div class="kicker reveal">
             <span class="pulse"><i></i></span>
-            <span data-lang="ru">Открыт к предложениям · <em>любой штат, remote или on-site</em></span>
-            <span data-lang="en">Open to roles · <em>anywhere in the U.S., remote or on-site</em></span>
+            
+            <span>Open to roles · <em>anywhere in the U.S., remote or on-site</em></span>
           </div>
           <h1 class="reveal">
-            <span data-lang="ru">Внедрение и&nbsp;<span class="hl">интеграции</span></span>
-            <span data-lang="en">Implementation &amp;&nbsp;<span class="hl">integration</span></span>
+            
+            <span>Implementation &amp;&nbsp;<span class="hl">integration</span></span>
           </h1>
           <p class="hero-sub reveal">
-            <span data-lang="ru">От установки enterprise-системы до живой интеграции под мониторингом.</span>
-            <span data-lang="en">From an enterprise rollout to a live, monitored integration.</span>
+            
+            <span>From an enterprise rollout to a live, monitored integration.</span>
           </p>
           <p class="hero-lead reveal">
-            <span data-lang="ru">15 лет в IT: десять в интеграторе enterprise-систем IBM — внедрение, затем последняя линия поддержки (L3) и лид команды L3, потом координация поставки в крупном банке и процесс поддержки в американском ML-стартапе; сейчас интеграции и автоматизация, собранные с AI-ассистированной разработкой. <b>Довожу систему от установки до живой интеграции под мониторингом</b> и объясняю её IT, безопасности и бизнесу на их языке.</span>
-            <span data-lang="en">15 years in IT: ten at an enterprise IBM systems integrator (implementation, then last-line L3 support and lead of the L3 team), then delivery at a major bank and the support process at a U.S. ML startup; now integrations and automation built with AI-assisted development. <b>I take a system from install to a live, monitored integration</b> and explain it to IT, security and business people in their own language.</span>
+            
+            <span>15 years in IT: ten at an enterprise IBM systems integrator (implementation, then last-line L3 support and lead of the L3 team), then delivery at a major bank and the support process at a U.S. ML startup; now integrations and automation built with AI-assisted development. <b>I take a system from install to a live, monitored integration</b> and explain it to IT, security and business people in their own language.</span>
           </p>
           <div class="hero-cta reveal">
             <a class="btn btn-primary" id="cta-resume-2" href="./Danil_Makarov_Resume.pdf">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              <span data-lang="ru">Резюме (PDF)</span><span data-lang="en">Resume (PDF)</span>
+              <span>Resume (PDF)</span>
             </a>
             <a class="btn btn-ghost" href="#work">
-              <span data-lang="ru">Смотреть работы</span><span data-lang="en">See the work</span>
+              <span>See the work</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
           <div class="hero-meta reveal">
-            <span data-lang="ru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/></svg><b>Permanent resident США</b>&nbsp;· без спонсорства визы</span><span data-lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/></svg><b>U.S. permanent resident</b>&nbsp;· no sponsorship required</span>
-            <span data-lang="ru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9Z"/></svg>English — <b>C1</b></span><span data-lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9Z"/></svg>English — <b>C1</b></span>
-            <span data-lang="ru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><b>15 лет в IT</b>&nbsp;· 10 лет внедрения и L3 enterprise</span><span data-lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><b>15 yrs in IT</b>&nbsp;· 10 yrs enterprise implementation &amp; L3</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/></svg><b>U.S. permanent resident</b>&nbsp;· no sponsorship required</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9Z"/></svg>English — <b>C1</b></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><b>15 yrs in IT</b>&nbsp;· 10 yrs enterprise implementation &amp; L3</span>
           </div>
         </div>
 
@@ -451,12 +428,12 @@
           </div>
           <div class="spec-body">
             <div class="spec-row"><span class="k">name</span><span class="v">Danil Makarov</span></div>
-            <div class="spec-row"><span class="k">role</span><span class="v"><span data-lang="ru">implementation &amp; integration engineer</span><span data-lang="en">implementation &amp; integration engineer</span></span></div>
-            <div class="spec-row"><span class="k">focus</span><span class="v"><span data-lang="ru">внедрение · интеграции · L3 support</span><span data-lang="en">enterprise implementation · integrations · L3 support</span></span></div>
+            <div class="spec-row"><span class="k">role</span><span class="v"><span>implementation &amp; integration engineer</span></span></div>
+            <div class="spec-row"><span class="k">focus</span><span class="v"><span>enterprise implementation · integrations · L3 support</span></span></div>
             <div class="spec-row"><span class="k">stack</span><span class="v">APIs · webhooks · Postgres · Linux</span></div>
-            <div class="spec-row"><span class="k">where</span><span class="v"><span data-lang="ru">любой штат США · remote</span><span data-lang="en">any U.S. location · remote</span></span></div>
-            <div class="spec-row"><span class="k">auth</span><span class="v"><span data-lang="ru">permanent resident · без спонсорства</span><span data-lang="en">permanent resident · no sponsorship</span></span></div>
-            <div class="spec-row"><span class="k">status</span><span class="v green"><span class="led"></span><span data-lang="ru">открыт: remote или on-site, любой штат</span><span data-lang="en">open to roles · remote or on-site, any U.S. location</span></span></div>
+            <div class="spec-row"><span class="k">where</span><span class="v"><span>any U.S. location · remote</span></span></div>
+            <div class="spec-row"><span class="k">auth</span><span class="v"><span>permanent resident · no sponsorship</span></span></div>
+            <div class="spec-row"><span class="k">status</span><span class="v green"><span class="led"></span><span>open to roles · remote or on-site, any U.S. location</span></span></div>
           </div>
         </aside>
       </div>
@@ -468,29 +445,29 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-index">01</span>
-        <h2 class="sec-title"><span data-lang="ru">Что я делаю</span><span data-lang="en">What I do</span></h2>
-        <p class="sec-lead"><span data-lang="ru">Четыре вещи, за которые я отвечал годами — и отвечаю сейчас.</span><span data-lang="en">Four things I have owned for years and own today.</span></p>
+        <h2 class="sec-title"><span>What I do</span></h2>
+        <p class="sec-lead"><span>Four things I have owned for years and own today.</span></p>
       </div>
       <div class="svc-grid">
         <div class="svc reveal">
           <span class="no">/ 01</span>
-          <h3><span data-lang="ru">Внедрение и онбординг</span><span data-lang="en">Implementation &amp; onboarding</span></h3>
-          <p><span data-lang="ru">Запуск системы у заказчика: требования, интеграции, SSO и SSL, миграция данных, обучение, go-live. Спокойно работаю с IT- и security-департаментами крупных компаний.</span><span data-lang="en">Rolling a system out at a customer: requirements, integrations, SSO and SSL, data migration, training, go-live. Comfortable with the IT and security departments of large companies.</span></p>
+          <h3><span>Implementation &amp; onboarding</span></h3>
+          <p><span>Rolling a system out at a customer: requirements, integrations, SSO and SSL, data migration, training, go-live. Comfortable with the IT and security departments of large companies.</span></p>
         </div>
         <div class="svc reveal">
           <span class="no">/ 02</span>
-          <h3><span data-lang="ru">Интеграции и автоматизация</span><span data-lang="en">Integrations &amp; automation</span></h3>
-          <p><span data-lang="ru">Webhooks, REST API, LLM-классификация, маршрутизация в Slack и CRM, сверка бронирований. Пишу спецификацию, собираю с AI-ассистированной разработкой и веду в проде.</span><span data-lang="en">Webhooks, REST APIs, LLM classification, Slack and CRM routing, booking reconciliation. Specified, built with AI-assisted development, and run in production.</span></p>
+          <h3><span>Integrations &amp; automation</span></h3>
+          <p><span>Webhooks, REST APIs, LLM classification, Slack and CRM routing, booking reconciliation. Specified, built with AI-assisted development, and run in production.</span></p>
         </div>
         <div class="svc reveal">
           <span class="no">/ 03</span>
-          <h3><span data-lang="ru">Поддержка L3 и инциденты</span><span data-lang="en">L3 support &amp; incident management</span></h3>
-          <p><span data-lang="ru">Логи приложения, системы и базы, дампы JVM, SSL, эскалация вендору. Инциденты, которые длятся месяцами, — закрытые.</span><span data-lang="en">Application, system and database logs, JVM dumps, SSL, vendor escalation. Incidents that take months, closed.</span></p>
+          <h3><span>L3 support &amp; incident management</span></h3>
+          <p><span>Application, system and database logs, JVM dumps, SSL, vendor escalation. Incidents that take months, closed.</span></p>
         </div>
         <div class="svc reveal">
           <span class="no">/ 04</span>
-          <h3><span data-lang="ru">Техническое лидерство</span><span data-lang="en">Technical leadership</span></h3>
-          <p><span data-lang="ru">Спецификации и runbook-и, координация релизов, плейбуки для поддержки, команда L3 из 5–6 инженеров, которую я вёл изнутри работы, а не из статусов.</span><span data-lang="en">Specs and runbooks, release coordination, support playbooks, and a 5–6-person L3 team I led from inside the work rather than from status reports.</span></p>
+          <h3><span>Technical leadership</span></h3>
+          <p><span>Specs and runbooks, release coordination, support playbooks, and a 5–6-person L3 team I led from inside the work rather than from status reports.</span></p>
         </div>
       </div>
     </div>
@@ -501,7 +478,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-index">02</span>
-        <h2 class="sec-title"><span data-lang="ru">Избранные работы</span><span data-lang="en">Selected work</span></h2>
+        <h2 class="sec-title"><span>Selected work</span></h2>
       </div>
       <div class="work-grid">
 
@@ -510,9 +487,9 @@
           <div class="wc-cols">
             <div>
               <div class="wc-head">
-                <span class="wc-role"><span data-lang="ru">Спецификация → сборка → прод · 2026</span><span data-lang="en">Spec → build → run · 2026</span></span>
+                <span class="wc-role"><span>Spec → build → run · 2026</span></span>
                 <h3>Lead Capture</h3>
-                <p class="wc-desc"><span data-lang="ru">Сервис для B2B-агентства лидогенерации в США: ответы на исходящие email-кампании превращаются в размеченные лиды и назначенные встречи. Приём по webhook, дедупликация, LLM-разметка намерения, маршрутизация в Slack, сверка с Calendly, резервный поллинг и мониторинг. v0.1 за неделю, в проде с октября 2026.</span><span data-lang="en">A service for a U.S. B2B lead-generation agency: replies to outbound email campaigns become labelled leads and booked meetings. Webhook ingestion, deduplication, LLM intent labelling, Slack routing, Calendly reconciliation, fallback polling and monitoring. v0.1 in one week, in production since October 2026.</span></p>
+                <p class="wc-desc"><span>A service for a U.S. B2B lead-generation agency: replies to outbound email campaigns become labelled leads and booked meetings. Webhook ingestion, deduplication, LLM intent labelling, Slack routing, Calendly reconciliation, fallback polling and monitoring. v0.1 in one week, in production since October 2026.</span></p>
               </div>
               <div class="flow-strip" aria-label="Pipeline">
                 <span class="n">Smartlead replies</span><span class="a">→</span>
@@ -525,16 +502,16 @@
             </div>
             <div>
               <div class="wc-facts">
-                <div class="fact"><b>1 <small style="font-size:.6em">wk</small></b><span data-lang="ru">до v0.1 в проде</span><span data-lang="en">to v0.1 in production</span></div>
-                <div class="fact"><b>36</b><span data-lang="ru">неотвеченных положительных ответов найдено</span><span data-lang="en">unanswered positive replies found</span></div>
-                <div class="fact"><b>146</b><span data-lang="ru">email-кампаний на вебхуке</span><span data-lang="en">email campaigns on the webhook</span></div>
+                <div class="fact"><b>1 <small style="font-size:.6em">wk</small></b><span>to v0.1 in production</span></div>
+                <div class="fact"><b>36</b><span>unanswered positive replies found</span></div>
+                <div class="fact"><b>146</b><span>email campaigns on the webhook</span></div>
               </div>
               <div class="wc-chips">
                 <span class="chip"><b>webhooks</b></span>
-                <span class="chip"><span data-lang="ru">LLM-разметка</span><span data-lang="en">LLM labelling</span></span>
-                <span class="chip"><span data-lang="ru">дедупликация</span><span data-lang="en">deduplication</span></span>
-                <span class="chip"><span data-lang="ru">резервный поллинг</span><span data-lang="en">fallback polling</span></span>
-                <span class="chip"><span data-lang="ru">мониторинг</span><span data-lang="en">monitoring</span></span>
+                <span class="chip"><span>LLM labelling</span></span>
+                <span class="chip"><span>deduplication</span></span>
+                <span class="chip"><span>fallback polling</span></span>
+                <span class="chip"><span>monitoring</span></span>
                 <span class="chip">AI-assisted build</span>
               </div>
             </div>
@@ -542,7 +519,7 @@
           <div class="wc-foot">
             <span class="wc-stack">trigger.dev · Supabase · Vercel · Slack API · Calendly · Claude Code</span>
             <a class="wc-link" id="lead-link" href="./lead-capture.html">
-              <span data-lang="ru">Открыть кейс</span><span data-lang="en">Read the case</span>
+              <span>Read the case</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
@@ -551,34 +528,30 @@
         <!-- Master Classter -->
         <article class="wc reveal">
           <div class="wc-head">
-            <span class="wc-role"><span data-lang="ru">Соло: идея → релиз · 2026</span><span data-lang="en">Solo: idea → release · 2026</span></span>
+            <span class="wc-role"><span>Solo: idea → release · 2026</span></span>
             <h3>Master Classter</h3>
-            <p class="wc-desc"><span data-lang="ru">Платформа бронирования для мастерских ручного труда. Пользователи бронируют рабочие комплекты 30-минутными слотами и оплачивают с внутреннего баланса; у оператора — отдельное админ-приложение.</span><span data-lang="en">A booking platform for maker workshops. Users reserve workstation kits in 30-minute slots and pay from an in-app balance; the operator gets a separate admin app.</span></p>
+            <p class="wc-desc"><span>A booking platform for maker workshops. Users reserve workstation kits in 30-minute slots and pay from an in-app balance; the operator gets a separate admin app.</span></p>
           </div>
           <div class="wc-shots">
             <span class="phone p-back">
               <img src="screens/slots_en.webp" width="648" height="1275" loading="lazy" decoding="async"
-                   data-src-ru="screens/slots_ru.webp" data-src-en="screens/slots_en.webp"
-                   data-alt-ru="Master Classter — выбор слотов" data-alt-en="Master Classter — time-slot picker"
                    alt="Master Classter — time-slot picker">
             </span>
             <span class="phone p-front">
               <img src="screens/session_en.webp" width="648" height="1275" loading="lazy" decoding="async"
-                   data-src-ru="screens/session_ru.webp" data-src-en="screens/session_en.webp"
-                   data-alt-ru="Master Classter — активная сессия" data-alt-en="Master Classter — active session"
                    alt="Master Classter — active session">
             </span>
           </div>
           <div class="wc-chips">
-            <span class="chip"><b>2</b>&nbsp;<span data-lang="ru">приложения</span><span data-lang="en">apps</span></span>
+            <span class="chip"><b>2</b>&nbsp;<span>apps</span></span>
             <span class="chip"><b>30+</b>&nbsp;SQL migrations</span>
             <span class="chip">RLS</span>
-            <span class="chip"><span data-lang="ru">кошелёк + оплата</span><span data-lang="en">wallet + payments</span></span>
+            <span class="chip"><span>wallet + payments</span></span>
           </div>
           <div class="wc-foot">
             <span class="wc-stack">FlutterFlow · Supabase · PostgreSQL · YooKassa · Telegram</span>
             <a class="wc-link" id="case-link" href="./master-classter.html">
-              <span data-lang="ru">Открыть кейс</span><span data-lang="en">Read the case</span>
+              <span>Read the case</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
@@ -587,21 +560,21 @@
         <!-- Wine Compass -->
         <article class="wc alt reveal">
           <div class="wc-head">
-            <span class="wc-role"><span data-lang="ru">FlutterFlow-фронтенд · клиентский проект</span><span data-lang="en">FlutterFlow front end · client project</span></span>
+            <span class="wc-role"><span>FlutterFlow front end · client project</span></span>
             <h3>Wine Compass</h3>
-            <p class="wc-desc"><span data-lang="ru">Агрегатор винных рейтингов (18+). FlutterFlow-фронтенд опубликованного приложения и интеграция GraphQL-бэкенда: регистрация, поиск и фильтры, <b>сканирование бутылки камерой</b>, избранное. Google&nbsp;Play и App&nbsp;Store.</span><span data-lang="en">A wine-rating aggregator (18+). The FlutterFlow front end of the published app and its GraphQL backend integration: auth, search and filters, <b>camera bottle scanning</b>, favourites. Google&nbsp;Play and the App&nbsp;Store.</span></p>
+            <p class="wc-desc"><span>A wine-rating aggregator (18+). The FlutterFlow front end of the published app and its GraphQL backend integration: auth, search and filters, <b>camera bottle scanning</b>, favourites. Google&nbsp;Play and the App&nbsp;Store.</span></p>
           </div>
           <div class="wc-app">
             <img src="screens/wine-compass-icon.webp" width="128" height="128" loading="lazy" decoding="async" alt="Wine Compass app icon">
             <div class="wc-app-meta">
-              <b><span data-lang="ru">Опубликовано в Google Play</span><span data-lang="en">Live on Google Play</span></b>
-              <span>Food &amp; Drink · 18+ · <span data-lang="ru">янв–апр 2025</span><span data-lang="en">Jan–Apr 2025</span></span>
+              <b><span>Live on Google Play</span></b>
+              <span>Food &amp; Drink · 18+ · <span>Jan–Apr 2025</span></span>
             </div>
           </div>
           <div class="wc-chips">
             <span class="chip">Flutter</span>
-            <span class="chip">GraphQL&nbsp;<span data-lang="ru">(интеграция)</span><span data-lang="en">(integration)</span></span>
-            <span class="chip"><span data-lang="ru">скан камерой</span><span data-lang="en">camera scan</span></span>
+            <span class="chip">GraphQL&nbsp;<span>(integration)</span></span>
+            <span class="chip"><span>camera scan</span></span>
           </div>
           <div class="wc-foot">
             <span class="wc-stack">Flutter · GraphQL</span>
@@ -621,62 +594,62 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-index">03</span>
-        <h2 class="sec-title"><span data-lang="ru">Опыт</span><span data-lang="en">Experience</span></h2>
-        <p class="sec-lead"><span data-lang="ru">Внедрение → L3 и лид команды L3 → координация поставки и поддержки → интеграции и автоматизация. Подробности в резюме.</span><span data-lang="en">Implementation → L3 support and L3 team lead → delivery and support process → integrations and automation. Details in the resume.</span></p>
+        <h2 class="sec-title"><span>Experience</span></h2>
+        <p class="sec-lead"><span>Implementation → L3 support and L3 team lead → delivery and support process → integrations and automation. Details in the resume.</span></p>
       </div>
       <div class="xp reveal">
         <div class="xp-item">
-          <div class="xp-when"><span data-lang="ru">авг 2026 — сейчас</span><span data-lang="en">Aug 2026 — now</span></div>
+          <div class="xp-when"><span>Aug 2026 — now</span></div>
           <div>
             <div class="xp-role">Founding Integration Engineer (part-time)</div>
-            <div class="xp-org">Triage AI Workstation · <span data-lang="ru">ранний стартап, AI-платформа разбора инцидентов · remote</span><span data-lang="en">early-stage AI incident-intelligence startup · remote</span></div>
-            <p class="xp-desc"><span data-lang="ru">Правила обработки сбоев для интеграции с Jira (дубли, обновления не по порядку и пропущенные, конфликтующие снимки) в интеграционной лаборатории на Rust: 2 смёрженных PR с ревью, 57 conformance-тестов. Код-ревью и доработка прототипа сервиса доставки вебхуков (Rust, PostgreSQL) с регрессионными тестами. Self-hosted GitHub Actions runner команды на Linux VPS с rootless Docker.</span><span data-lang="en">Failure-handling rules for the Jira integration (duplicates, out-of-order and missed updates, conflicting snapshots) in a Rust integration lab: 2 merged, peer-reviewed pull requests, 57 conformance tests. Code review and repair of the webhook delivery prototype (Rust, PostgreSQL) with permanent regression tests. The team's self-hosted GitHub Actions runner on a Linux VPS with rootless Docker.</span></p>
+            <div class="xp-org">Triage AI Workstation · <span>early-stage AI incident-intelligence startup · remote</span></div>
+            <p class="xp-desc"><span>Failure-handling rules for the Jira integration (duplicates, out-of-order and missed updates, conflicting snapshots) in a Rust integration lab: 2 merged, peer-reviewed pull requests, 57 conformance tests. Code review and repair of the webhook delivery prototype (Rust, PostgreSQL) with permanent regression tests. The team's self-hosted GitHub Actions runner on a Linux VPS with rootless Docker.</span></p>
           </div>
         </div>
         <div class="xp-item">
-          <div class="xp-when"><span data-lang="ru">сен 2026 — сейчас</span><span data-lang="en">Sep 2026 — now</span></div>
+          <div class="xp-when"><span>Sep 2026 — now</span></div>
           <div>
             <div class="xp-role">Software Engineer (part-time)</div>
-            <div class="xp-org">Yeda · <span data-lang="ru">онлайн-репетиторство по математике для подростков, Бельгия · remote</span><span data-lang="en">online math tutoring for teens, Belgium · remote</span></div>
-            <p class="xp-desc"><span data-lang="ru">Страницы цен под отдельные рынки на Cloudflare Pages с CI/CD из GitHub; план переезда сайта с Wix Studio с сохранением SEO, URL, аналитики и интеграций; AI-конвейер для видео вместо ручного монтажа: headless Claude Code на выделенном сервере, оркестрация на trigger.dev, интеграция с SharePoint и шаги ручного утверждения.</span><span data-lang="en">Market-specific pricing pages on Cloudflare Pages with CI/CD from GitHub; the site migration off Wix Studio that keeps SEO, URLs, tracking and integrations; an AI video pipeline that replaces manual editing: headless Claude Code on a dedicated server, trigger.dev orchestration, SharePoint integration and human approval steps.</span></p>
+            <div class="xp-org">Yeda · <span>online math tutoring for teens, Belgium · remote</span></div>
+            <p class="xp-desc"><span>Market-specific pricing pages on Cloudflare Pages with CI/CD from GitHub; the site migration off Wix Studio that keeps SEO, URLs, tracking and integrations; an AI video pipeline that replaces manual editing: headless Claude Code on a dedicated server, trigger.dev orchestration, SharePoint integration and human approval steps.</span></p>
           </div>
         </div>
         <div class="xp-item">
-          <div class="xp-when"><span data-lang="ru">фев 2024 — сейчас</span><span data-lang="en">Feb 2024 — now</span></div>
+          <div class="xp-when"><span>Feb 2024 — now</span></div>
           <div>
-            <div class="xp-role">Integration &amp; Automation Engineer <span data-lang="ru">(независимо)</span><span data-lang="en">(independent)</span></div>
-            <div class="xp-org"><span data-lang="ru">Клиенты в США и Европе · remote</span><span data-lang="en">Clients in the U.S. and Europe · remote</span></div>
-            <p class="xp-desc"><span data-lang="ru"><b>Leadhype</b>, агентство лидогенерации в Нью-Йорке (окт — ноя 2026): Lead Capture — ответы из 146 email-кампаний по вебхуку, дедупликация, LLM-разметка намерения, маршрутизация в Slack, алерты, 140+ автотестов; в проде через неделю после старта. Аудит систем и вендоров: около $2 600 в месяц экономии на ящиках и 36 неотвеченных положительных ответов. <b>Master Classter</b>: единственный инженер, от бизнес-правил до публикации. <b>Wine Compass</b> (янв — апр 2025): FlutterFlow-фронтенд iOS- и Android-приложения на GraphQL-бэкенде.</span><span data-lang="en"><b>Leadhype</b>, a New York lead-generation agency (Oct — Nov 2026): Lead Capture — reply webhooks from 146 email campaigns, deduplication, LLM intent labeling, Slack routing, alerting, 140+ automated tests; live one week after starting. An audit of systems and vendors found about $2,600 per month in mailbox savings and 36 unanswered positive replies. <b>Master Classter</b>: sole engineer, from business rules to store release. <b>Wine Compass</b> (Jan — Apr 2025): FlutterFlow front end of the iOS and Android app on a GraphQL backend.</span></p>
+            <div class="xp-role">Integration &amp; Automation Engineer <span>(independent)</span></div>
+            <div class="xp-org"><span>Clients in the U.S. and Europe · remote</span></div>
+            <p class="xp-desc"><span><b>Leadhype</b>, a New York lead-generation agency (Oct — Nov 2026): Lead Capture — reply webhooks from 146 email campaigns, deduplication, LLM intent labeling, Slack routing, alerting, 140+ automated tests; live one week after starting. An audit of systems and vendors found about $2,600 per month in mailbox savings and 36 unanswered positive replies. <b>Master Classter</b>: sole engineer, from business rules to store release. <b>Wine Compass</b> (Jan — Apr 2025): FlutterFlow front end of the iOS and Android app on a GraphQL backend.</span></p>
           </div>
         </div>
         <div class="xp-item">
-          <div class="xp-when"><span data-lang="ru">апр — окт 2023</span><span data-lang="en">Apr — Oct 2023</span></div>
+          <div class="xp-when"><span>Apr — Oct 2023</span></div>
           <div>
             <div class="xp-role">Technical Support &amp; Delivery Lead</div>
-            <div class="xp-org">Greenscreens.ai · <span data-lang="ru">ML-сервис ценообразования для рынка грузоперевозок США · remote</span><span data-lang="en">ML pricing SaaS for the U.S. freight market · remote</span></div>
-            <p class="xp-desc"><span data-lang="ru">Выстроил процесс клиентских технических запросов и инцидентов для ML-сервиса в проде: приём из HubSpot в бэклог YouTrack, детали воспроизведения, разбор логов с backend-, ML- и infra-инженерами, root cause и проверка фиксов. Координировал поставку фичи Pricing Rules; дашборды YouTrack для метрик поддержки и поставки.</span><span data-lang="en">Set up the process for customer technical requests and incidents on a production ML pricing service: intake from HubSpot into the YouTrack backlog, reproduction details, log review with backend, ML and infrastructure engineers, root cause and fix verification. Coordinated delivery of the Pricing Rules feature; YouTrack dashboards for support and delivery metrics.</span></p>
+            <div class="xp-org">Greenscreens.ai · <span>ML pricing SaaS for the U.S. freight market · remote</span></div>
+            <p class="xp-desc"><span>Set up the process for customer technical requests and incidents on a production ML pricing service: intake from HubSpot into the YouTrack backlog, reproduction details, log review with backend, ML and infrastructure engineers, root cause and fix verification. Coordinated delivery of the Pricing Rules feature; YouTrack dashboards for support and delivery metrics.</span></p>
           </div>
         </div>
         <div class="xp-item">
           <div class="xp-when">2021 — 2022</div>
           <div>
             <div class="xp-role">Lead Engineer, Software Development (Delivery Lead)</div>
-            <div class="xp-org"><span data-lang="ru">Сбербанк · крупнейший банк Центральной и Восточной Европы</span><span data-lang="en">Sberbank · largest bank in Central &amp; Eastern Europe</span></div>
-            <p class="xp-desc"><span data-lang="ru">Координировал поставку нового B2B-продукта на Java командой из 10 инженеров, от требований до прода; координировал миграцию мультивалютной карточной платформы с монолита на микросервисы при проектных целях ~2× по мощности и ~50% ниже время отклика.</span><span data-lang="en">Coordinated delivery of a new Java-based B2B banking product by a team of 10 engineers, from requirements to production; coordinated the migration of a multi-currency card platform from a monolith to microservices, against design targets of ~2× capacity and ~50% lower response times.</span></p>
+            <div class="xp-org"><span>Sberbank · largest bank in Central &amp; Eastern Europe</span></div>
+            <p class="xp-desc"><span>Coordinated delivery of a new Java-based B2B banking product by a team of 10 engineers, from requirements to production; coordinated the migration of a multi-currency card platform from a monolith to microservices, against design targets of ~2× capacity and ~50% lower response times.</span></p>
           </div>
         </div>
         <div class="xp-item">
           <div class="xp-when">2011 — 2021</div>
           <div>
             <div class="xp-role">Systems Engineer (Implementation) → Senior Systems Engineer (L3) → Lead Systems Engineer (L3 Team Lead)</div>
-            <div class="xp-org">Aplana · <span data-lang="ru">интегратор enterprise ECM-систем, заказчики в энергетике и финансах</span><span data-lang="en">enterprise ECM systems integrator; customers in energy and finance</span></div>
-            <p class="xp-desc"><span data-lang="ru">Внедрение системы документооборота (IBM WebSphere, FileNet) на 12 региональных площадках национального оператора нефтепроводов. Последняя линия поддержки (L3) систем на 500+ пользователей: инциденты длиной в месяцы с IBM Support и IT/безопасностью заказчика; WebSphere с динамическими кластерами, SSL/TLS между системами, LPAR на IBM Power, AIX/Linux, Oracle и Db2, дампы JVM. Лид команды L3 из 5–6 инженеров; 50+ релизов на 12 площадках заказчиков.</span><span data-lang="en">Rolled out an enterprise document-management system (IBM WebSphere, FileNet) to 12 regional sites of a national oil-pipeline operator. Last line of support (L3) for systems with 500+ users: months-long incidents with IBM Support and customer IT and security; WebSphere with dynamic clusters, SSL/TLS between systems, LPARs on IBM Power, AIX/Linux, Oracle and Db2, JVM dumps. Led a 5–6-person L3 team; 50+ releases across 12 customer sites.</span></p>
+            <div class="xp-org">Aplana · <span>enterprise ECM systems integrator; customers in energy and finance</span></div>
+            <p class="xp-desc"><span>Rolled out an enterprise document-management system (IBM WebSphere, FileNet) to 12 regional sites of a national oil-pipeline operator. Last line of support (L3) for systems with 500+ users: months-long incidents with IBM Support and customer IT and security; WebSphere with dynamic clusters, SSL/TLS between systems, LPARs on IBM Power, AIX/Linux, Oracle and Db2, JVM dumps. Led a 5–6-person L3 team; 50+ releases across 12 customer sites.</span></p>
           </div>
         </div>
     </div>
 
       <div class="creds reveal">
-        <span data-lang="ru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5"/></svg><b>Инженер</b>&nbsp;(специалитет, 5 лет), МИИТ, 2009</span><span data-lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5"/></svg><b>Engineer's degree</b>&nbsp;(5-year), MIIT, 2009</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5"/></svg><b>Engineer's degree</b>&nbsp;(5-year), MIIT, 2009</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.6-1.9 7.9 5.3-2.9 5.3 2.9-1.9-7.9"/></svg><b>IBM</b>&nbsp;Certified Specialist · FileNet Content Manager · 2012</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.6-1.9 7.9 5.3-2.9 5.3 2.9-1.9-7.9"/></svg><b>IBM</b>&nbsp;Certified Specialist · FileNet Business Process Manager V5.1 · 2012</span>
       </div>
@@ -688,31 +661,31 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-index">05</span>
-        <h2 class="sec-title"><span data-lang="ru">Стек</span><span data-lang="en">Stack</span></h2>
+        <h2 class="sec-title"><span>Stack</span></h2>
       </div>
       <div class="reveal">
         <div class="stack-group">
-          <div class="stack-gt"><span data-lang="ru">Интеграции и автоматизация</span><span data-lang="en">Integrations &amp; automation</span></div>
+          <div class="stack-gt"><span>Integrations &amp; automation</span></div>
           <div class="stack-list">
             <span class="tech"><i></i>REST APIs</span><span class="tech"><i></i>Webhooks</span><span class="tech"><i></i>trigger.dev</span><span class="tech"><i></i>Supabase</span><span class="tech"><i></i>Vercel</span><span class="tech"><i></i>Slack API</span><span class="tech"><i></i>Calendly</span><span class="tech"><i></i>Smartlead</span><span class="tech"><i></i>Clay</span><span class="tech"><i></i>LLM APIs</span><span class="tech"><i></i>Claude Code</span>
           </div>
         </div>
         <div class="stack-group">
-          <div class="stack-gt"><span data-lang="ru">Enterprise и инфраструктура</span><span data-lang="en">Enterprise &amp; infrastructure</span></div>
+          <div class="stack-gt"><span>Enterprise &amp; infrastructure</span></div>
           <div class="stack-list">
             <span class="tech"><i></i>IBM WebSphere</span><span class="tech"><i></i>IBM FileNet</span><span class="tech"><i></i>Linux</span><span class="tech"><i></i>IBM AIX</span><span class="tech"><i></i>Power LPAR</span><span class="tech"><i></i>Windows Server</span><span class="tech"><i></i>Oracle</span><span class="tech"><i></i>IBM Db2</span><span class="tech"><i></i>PostgreSQL</span><span class="tech"><i></i>Docker</span><span class="tech"><i></i>NGINX</span><span class="tech"><i></i>Cloudflare</span><span class="tech"><i></i>SSL/TLS</span>
           </div>
         </div>
         <div class="stack-group">
-          <div class="stack-gt"><span data-lang="ru">Продукты</span><span data-lang="en">Product builds</span></div>
+          <div class="stack-gt"><span>Product builds</span></div>
           <div class="stack-list">
             <span class="tech"><i></i>Flutter</span><span class="tech"><i></i>FlutterFlow</span><span class="tech"><i></i>PL/pgSQL</span><span class="tech"><i></i>RLS</span><span class="tech"><i></i>Edge Functions</span><span class="tech"><i></i>GraphQL</span><span class="tech"><i></i>YooKassa</span><span class="tech"><i></i>Telegram</span>
           </div>
         </div>
         <div class="stack-group">
-          <div class="stack-gt"><span data-lang="ru">Процесс</span><span data-lang="en">Process</span></div>
+          <div class="stack-gt"><span>Process</span></div>
           <div class="stack-list">
-            <span class="tech"><i></i>Jira</span><span class="tech"><i></i>YouTrack</span><span class="tech"><i></i><span data-lang="ru">Спецификации и SOP</span><span data-lang="en">Specs &amp; SOPs</span></span><span class="tech"><i></i><span data-lang="ru">Инцидент-менеджмент</span><span data-lang="en">Incident management</span></span><span class="tech"><i></i><span data-lang="ru">Координация релизов</span><span data-lang="en">Release coordination</span></span>
+            <span class="tech"><i></i>Jira</span><span class="tech"><i></i>YouTrack</span><span class="tech"><i></i><span>Specs &amp; SOPs</span></span><span class="tech"><i></i><span>Incident management</span></span><span class="tech"><i></i><span>Release coordination</span></span>
           </div>
         </div>
       </div>
@@ -723,9 +696,9 @@
   <section id="contact">
     <div class="wrap">
       <div class="ct-wrap reveal">
-        <div class="ct-kicker"><span data-lang="ru">Связаться</span><span data-lang="en">Get in touch</span></div>
-        <h2><span data-lang="ru">Нанимаете или нужна интеграция?</span><span data-lang="en">Hiring, or need an integration built?</span></h2>
-        <p class="ct-lead"><span data-lang="ru">Открыт к работе в любом штате США, remote или on-site. Отвечаю, как правило, в течение дня.</span><span data-lang="en">Open to roles anywhere in the U.S., remote or on-site. I usually reply within a day.</span></p>
+        <div class="ct-kicker"><span>Get in touch</span></div>
+        <h2><span>Hiring, or need an integration built?</span></h2>
+        <p class="ct-lead"><span>Open to roles anywhere in the U.S., remote or on-site. I usually reply within a day.</span></p>
         <div class="ct-actions">
           <a class="btn btn-primary" id="cta-email-2" href="mailto:hello@dmakarov.com">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 6 9-6"/></svg>
@@ -733,11 +706,11 @@
           </a>
           <button class="btn btn-ghost" id="copy-email" type="button" aria-label="Copy email address">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>
-            <span id="copy-label"><span data-lang="ru">Скопировать email</span><span data-lang="en">Copy email</span></span>
+            <span id="copy-label"><span>Copy email</span></span>
           </button>
           <a class="btn btn-ghost" id="cta-cal" href="https://calendly.com/dalmakarov/danil-makarov" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
-            <span data-lang="ru">Назначить созвон</span><span data-lang="en">Book a call</span>
+            <span>Book a call</span>
           </a>
         </div>
         <div class="ct-links">
@@ -755,7 +728,7 @@
           </a>
           <button class="ct-link" id="phone-reveal" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2.1z"/></svg>
-            <span data-lang="ru">Показать телефон</span><span data-lang="en">Show phone</span>
+            <span>Show phone</span>
           </button>
         </div>
       </div>
@@ -769,7 +742,7 @@
   <div class="wrap">
     <div class="foot">
       <a class="brand" href="#top"><span class="dot"></span><b>Danil Makarov</b></a>
-      <span>© <span id="year">2026</span> · <span data-lang="ru">любой штат США</span><span data-lang="en">any U.S. location</span> · <span data-lang="ru">внедрение · интеграции · L3 support</span><span data-lang="en">implementation · integrations · L3 support</span></span>
+      <span>© <span id="year">2026</span> · <span>any U.S. location</span> · <span>implementation · integrations · L3 support</span></span>
     </div>
   </div>
 </footer>
@@ -823,7 +796,7 @@
     btn.addEventListener('click', function(){
       var done = function(){
         btn.classList.add('copied');
-        label.innerHTML = '<span data-lang="ru">Скопировано ✓</span><span data-lang="en">Copied ✓</span>';
+        label.innerHTML = '<span>Copied ✓</span>';
         setTimeout(function(){ label.innerHTML = idle; btn.classList.remove('copied'); }, 1800);
       };
       if(navigator.clipboard && navigator.clipboard.writeText){
@@ -855,40 +828,6 @@
     }, {once:true});
   })();
 
-  // --- language toggle (+ подмена картинок: грузим только выбранный язык) ---
-  (function(){
-    var root = document.documentElement;
-    var titles = {
-      ru: "Danil Makarov — внедрение и интеграции, L3",
-      en: "Danil Makarov — Implementation & Integration Engineer"
-    };
-    function syncImgs(lang){
-      document.querySelectorAll('img[data-src-ru]').forEach(function(img){
-        var s = (lang === 'ru') ? img.dataset.srcRu : img.dataset.srcEn;
-        var a = (lang === 'ru') ? img.dataset.altRu : img.dataset.altEn;
-        if(s && img.getAttribute('src') !== s) img.src = s;
-        if(a) img.alt = a;
-      });
-    }
-    function setLang(lang, persist){
-      root.classList.remove('lang-ru','lang-en');
-      root.classList.add('lang-' + lang);
-      root.lang = lang;
-      document.title = titles[lang];
-      document.querySelectorAll('[data-set-lang]').forEach(function(b){
-        var on = b.dataset.setLang === lang;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', on);
-      });
-      syncImgs(lang);
-      if(persist){ try{ localStorage.setItem('dm-lang', lang); }catch(e){} }
-    }
-    document.querySelectorAll('[data-set-lang]').forEach(function(b){
-      b.addEventListener('click', function(){ setLang(b.dataset.setLang, true); });
-    });
-    // бутстрап в <head> уже выставил класс языка — здесь только дотягиваем кнопки/тайтл/картинки
-    setLang(root.lang === 'ru' ? 'ru' : 'en', false);
-  })();
 
   // --- theme toggle ---
   (function(){
@@ -949,7 +888,7 @@
       "@id": "https://dmakarov.com/#website",
       "url": "https://dmakarov.com/",
       "name": "Danil Makarov",
-      "inLanguage": ["en","ru"],
+      "inLanguage": "en",
       "about": { "@id": "https://dmakarov.com/#person" }
     },
     {

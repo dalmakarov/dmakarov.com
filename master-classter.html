@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="lang-en">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,7 +20,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:site_name" content="Danil Makarov">
 
 <!-- Twitter -->
@@ -36,21 +35,11 @@
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-<!-- Bootstrap: js-flag и язык — до первой отрисовки. Тот же ключ dm-lang, что и на главной. -->
+<!-- Bootstrap: js-flag before first paint. -->
 <script>
   (function(){
     var d = document.documentElement;
     d.classList.add('js');
-    try{
-      var l = localStorage.getItem('dm-lang');
-      if(l !== 'ru' && l !== 'en'){ l = 'en'; }
-      d.classList.remove('lang-ru','lang-en');
-      d.classList.add('lang-' + l);
-      d.lang = l;
-      document.title = (l === 'ru')
-        ? 'Master Classter — кейс-стади · Danil Makarov'
-        : 'Master Classter — case study · Danil Makarov';
-    }catch(e){}
   })();
 </script>
 
@@ -83,10 +72,6 @@
   ::selection{background:var(--accent);color:#fdf7ef}
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
-  [data-lang]{display:none}
-  html.lang-ru [data-lang="ru"],html.lang-en [data-lang="en"]{display:revert}
-  /* без JS прячем картинки, которые получают src скриптом (для них есть noscript-дубль) */
-  html:not(.js) .js-src{display:none}
 
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
   .wrap.wide{max-width:var(--wide)}
@@ -100,7 +85,7 @@
   .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--brand-lime);box-shadow:0 0 0 4px rgba(199,242,63,.18)}
   .brand b{font-family:var(--mono);font-size:13.5px;font-weight:700;letter-spacing:.02em;color:var(--brand-ink)}
   .brand small{font-family:var(--mono);font-size:10.5px;color:var(--brand-muted);letter-spacing:.04em;display:none}
-  @media(min-width:560px){html.lang-ru .brand small[data-lang="ru"],html.lang-en .brand small[data-lang="en"]{display:inline}}
+  @media(min-width:560px){.brand small{display:inline}}
   .topbar-right{display:flex;align-items:center;gap:12px}
   .back-link{font-family:var(--mono);font-size:12px;color:var(--brand-ink-2);text-decoration:none;
     display:inline-flex;align-items:center;padding:7px 12px;border:1px solid rgba(255,255,255,.16);border-radius:9px;
@@ -109,10 +94,6 @@
   @media(max-width:420px){.back-link .bl-txt{display:none}.back-link{padding:7px 11px}}
   .top-link{font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--brand-ink-2);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
   .top-link:hover{color:#fff;border-color:var(--brand-lime)}
-  .lang-toggle{display:inline-flex;border:1px solid rgba(255,255,255,.22);border-radius:999px;overflow:hidden;font-family:var(--mono);font-size:12px;font-weight:500}
-  .lang-toggle button{background:transparent;border:0;cursor:pointer;padding:6px 13px;color:var(--brand-ink-2);letter-spacing:.06em;transition:background .2s,color .2s;font-family:inherit;font-size:inherit}
-  .lang-toggle button.is-active{background:var(--brand-ink);color:#0b0c0f}
-  .lang-toggle button:not(.is-active):hover{color:#fff}
 
   /* ============ SECTIONS ============ */
   section{padding:78px 0;border-top:1px solid var(--line)}
@@ -255,18 +236,14 @@
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="./" aria-label="Danil Makarov — портфолио">
+    <a class="brand" href="./" aria-label="Danil Makarov — portfolio">
       <span class="dot"></span>
       <b data-creator-name>Danil Makarov</b>
-      <small data-lang="ru">внедрение · интеграции</small><small data-lang="en">implementation · integrations</small>
+      <small>implementation · integrations</small>
     </a>
     <div class="topbar-right">
-      <a class="back-link" href="./">←<span class="bl-txt"><span data-lang="ru">&nbsp;Все работы</span><span data-lang="en">&nbsp;All work</span></span></a>
-      <a class="top-link hide-sm" data-product-link href="https://mclasster.ru" target="_blank" rel="noopener noreferrer"><span data-lang="ru">Продукт ↗</span><span data-lang="en">Product ↗</span></a>
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-set-lang="ru" aria-pressed="false">RU</button>
-      </div>
+      <a class="back-link" href="./">←<span class="bl-txt"><span>&nbsp;All work</span></span></a>
+      <a class="top-link hide-sm" data-product-link href="https://mclasster.ru" target="_blank" rel="noopener noreferrer"><span>Product ↗</span></a>
     </div>
   </div>
 </header>
@@ -277,142 +254,114 @@
   <section class="hero">
     <div class="hero-grid">
       <div>
-        <span class="kicker stagger"><span data-lang="ru">Кейс-стади · Платформа бронирования</span><span data-lang="en">Case study · Booking platform</span></span>
+        <span class="kicker stagger"><span>Case study · Booking platform</span></span>
         <h1 class="stagger">Master&nbsp;<em>Classter</em></h1>
-        <p class="hero-sub stagger"><span data-lang="ru">Бронирование рабочих комплектов для мастерских ручного труда.</span><span data-lang="en">Booking workspace kits for hands-on craft studios.</span></p>
-        <p class="lead stagger"><span data-lang="ru">Клиент бронирует оборудованное место с инструментами на удобные слоты, оплачивает с внутреннего баланса, а администратор ведёт сессии в отдельном приложении. <strong>Соло-разработка от схемы БД до релиза.</strong></span><span data-lang="en">A customer books an equipped, tooled-up spot in convenient time slots, pays from an internal balance, and an admin runs the sessions in a separate app. <strong>Built solo, from the database schema to release.</strong></span></p>
+        <p class="hero-sub stagger"><span>Booking workspace kits for hands-on craft studios.</span></p>
+        <p class="lead stagger"><span>A customer books an equipped, tooled-up spot in convenient time slots, pays from an internal balance, and an admin runs the sessions in a separate app. <strong>Built solo, from the database schema to release.</strong></span></p>
         <div class="meta stagger">
-          <span><b data-lang="ru">Роль:</b><b data-lang="en">Role:</b> <span data-lang="ru">Full-stack (соло)</span><span data-lang="en">Full-stack (solo)</span></span>
-          <span><b data-lang="ru">Год:</b><b data-lang="en">Year:</b> 2026</span>
-          <span><b data-lang="ru">Платформы:</b><b data-lang="en">Platforms:</b> Android (RuStore) · Web (PWA)</span>
+          <span><b>Role:</b> <span>Full-stack (solo)</span></span>
+          <span><b>Year:</b> 2026</span>
+          <span><b>Platforms:</b> Android (RuStore) · Web (PWA)</span>
         </div>
       </div>
       <div class="hero-art stagger">
         <span class="phone p-back">
-          <img id="hero-back" class="js-src" width="648" height="1275" decoding="async"
-               data-src-ru="screens/home_ru.webp" data-src-en="screens/home_en.webp"
-               data-alt-ru="Master Classter — выбор даты и комплекта" data-alt-en="Master Classter — pick a date and kit" alt="">
-          <noscript><img src="screens/home_ru.webp" width="648" height="1275" alt="Master Classter — выбор даты и комплекта"></noscript>
+          <img src="screens/home_en.webp" id="hero-back" width="648" height="1275" decoding="async" alt="Master Classter — pick a date and kit">
         </span>
         <span class="phone p-front">
-          <img id="hero-front" class="js-src" fetchpriority="high" width="648" height="1275" decoding="async"
-               data-src-ru="screens/workshop_ru.webp" data-src-en="screens/workshop_en.webp"
-               data-alt-ru="Master Classter — карточка мастерской" data-alt-en="Master Classter — workshop overview" alt="">
-          <noscript><img src="screens/workshop_ru.webp" width="648" height="1275" alt="Master Classter — карточка мастерской"></noscript>
+          <img src="screens/workshop_en.webp" id="hero-front" fetchpriority="high" width="648" height="1275" decoding="async" alt="Master Classter — workshop overview">
         </span>
       </div>
-      <script>
-        /* hero-картинки: ставим src нужного языка сразу при парсинге — грузится только один язык */
-        (function(){
-          var l = (document.documentElement.lang === 'ru') ? 'Ru' : 'En';
-          ['hero-back','hero-front'].forEach(function(id){
-            var i = document.getElementById(id);
-            if(i){ i.src = i.dataset['src' + l]; i.alt = i.dataset['alt' + l]; }
-          });
-        })();
-      </script>
     </div>
   </section>
 
   <!-- ============ ABOUT ============ -->
   <section class="reveal">
-    <div class="sec-head"><span class="sec-index">01</span><h2 class="sec-title"><span data-lang="ru">О проекте</span><span data-lang="en">About the project</span></h2></div>
+    <div class="sec-head"><span class="sec-index">01</span><h2 class="sec-title"><span>About the project</span></h2></div>
     <div class="about-body">
-      <p><span data-lang="ru">Заказчик — индивидуальный предприниматель, который проводит мастер-классы и предоставляет оборудованные рабочие места в мастерской ручного труда.</span><span data-lang="en">The client is an individual entrepreneur who runs craft workshops and offers equipped workspaces in a hands-on makerspace.</span></p>
-      <p class="pull"><span data-lang="ru">Бизнес продаёт не аренду, а рабочие комплекты — место плюс стандартный набор инструментов.</span><span data-lang="en">The business sells workspace kits, not rentals — a spot plus a standard set of tools.</span></p>
-      <p><span data-lang="ru">Этот принцип заложен и в интерфейс, и в структуру данных. Клиент выбирает дату и комплект, бронирует свободные слоты по 30&nbsp;минут и оплачивает их с внутреннего баланса. Администратор управляет бронированиями, сессиями, пересадками и возвратами через <strong>отдельное приложение</strong>.</span><span data-lang="en">This principle is baked into both the interface and the data model. A customer picks a date and a kit, books free 30-minute slots, and pays from an internal balance. An admin manages bookings, sessions, transfers, and refunds through a <strong>separate app</strong>.</span></p>
+      <p><span>The client is an individual entrepreneur who runs craft workshops and offers equipped workspaces in a hands-on makerspace.</span></p>
+      <p class="pull"><span>The business sells workspace kits, not rentals — a spot plus a standard set of tools.</span></p>
+      <p><span>This principle is baked into both the interface and the data model. A customer picks a date and a kit, books free 30-minute slots, and pays from an internal balance. An admin manages bookings, sessions, transfers, and refunds through a <strong>separate app</strong>.</span></p>
     </div>
     <div class="stats" style="margin-top:42px">
-      <div class="stat"><div class="stat-num">2</div><div class="stat-lab"><span data-lang="ru">приложения<br>клиент + админка</span><span data-lang="en">apps<br>client + admin</span></div></div>
-      <div class="stat"><div class="stat-num">30<span>+</span></div><div class="stat-lab"><span data-lang="ru">SQL-миграций</span><span data-lang="en">SQL migrations</span></div></div>
-      <div class="stat"><div class="stat-num">13</div><div class="stat-lab"><span data-lang="ru">функций на PL/pgSQL</span><span data-lang="en">PL/pgSQL functions</span></div></div>
-      <div class="stat"><div class="stat-num">3</div><div class="stat-lab"><span data-lang="ru">роли доступа · RLS</span><span data-lang="en">access roles · RLS</span></div></div>
+      <div class="stat"><div class="stat-num">2</div><div class="stat-lab"><span>apps<br>client + admin</span></div></div>
+      <div class="stat"><div class="stat-num">30<span>+</span></div><div class="stat-lab"><span>SQL migrations</span></div></div>
+      <div class="stat"><div class="stat-num">13</div><div class="stat-lab"><span>PL/pgSQL functions</span></div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-lab"><span>access roles · RLS</span></div></div>
     </div>
   </section>
 
   <!-- ============ PRODUCT ============ -->
   <section class="reveal">
-    <div class="sec-head"><span class="sec-index">02</span><h2 class="sec-title"><span data-lang="ru">Продукт</span><span data-lang="en">The product</span></h2></div>
-    <p class="sec-lead"><span data-lang="ru">Клиентское приложение — путь от выбора мастерской до активной сессии.</span><span data-lang="en">The client app — the journey from picking a studio to a live session.</span></p>
+    <div class="sec-head"><span class="sec-index">02</span><h2 class="sec-title"><span>The product</span></h2></div>
+    <p class="sec-lead"><span>The client app — the journey from picking a studio to a live session.</span></p>
 
     <div class="feature">
       <span class="phone">
-        <img src="screens/session_ru.webp" width="648" height="1275" loading="lazy" decoding="async"
-             data-src-ru="screens/session_ru.webp" data-src-en="screens/session_en.webp"
-             data-alt-ru="Экран активной сессии с обратным отсчётом" data-alt-en="Live session screen with a countdown"
-             alt="Экран активной сессии с обратным отсчётом">
+        <img src="screens/session_en.webp" width="648" height="1275" loading="lazy" decoding="async"
+             alt="Live session screen with a countdown">
       </span>
       <div>
-        <div class="f-step"><span data-lang="ru">Ключевой экран</span><span data-lang="en">Key screen</span></div>
-        <div class="f-title"><span data-lang="ru">Активная сессия</span><span data-lang="en">Live session</span></div>
-        <p class="f-desc"><span data-lang="ru">Обратный отсчёт до конца оплаченного слота, прогресс-бар, номер брони, стоимость и прямой контакт мастерской — всё на одном экране.</span><span data-lang="en">A countdown to the end of the paid slot, a progress bar, the booking number, the price, and a direct line to the studio — all on one screen.</span></p>
+        <div class="f-step"><span>Key screen</span></div>
+        <div class="f-title"><span>Live session</span></div>
+        <p class="f-desc"><span>A countdown to the end of the paid slot, a progress bar, the booking number, the price, and a direct line to the studio — all on one screen.</span></p>
       </div>
     </div>
 
     <div class="flow">
       <figure class="shot">
         <span class="phone">
-          <img src="screens/workshop_ru.webp" width="648" height="1275" loading="lazy" decoding="async"
-               data-src-ru="screens/workshop_ru.webp" data-src-en="screens/workshop_en.webp"
-               data-alt-ru="Карточка мастерской с фото и описанием" data-alt-en="Workshop overview with photos and description"
-               alt="Карточка мастерской с фото и описанием">
+          <img src="screens/workshop_en.webp" width="648" height="1275" loading="lazy" decoding="async"
+               alt="Workshop overview with photos and description">
         </span>
         <figcaption>
-          <div class="shot-step">01 · <span data-lang="ru">Главная</span><span data-lang="en">Home</span></div>
-          <div class="shot-title"><span data-lang="ru">Карточка мастерской</span><span data-lang="en">Workshop overview</span></div>
-          <div class="shot-desc"><span data-lang="ru">Фото пространства, оснащение и описание; отсюда клиент пишет мастерской.</span><span data-lang="en">Photos, equipment, and description — with a direct message button.</span></div>
+          <div class="shot-step">01 · <span>Home</span></div>
+          <div class="shot-title"><span>Workshop overview</span></div>
+          <div class="shot-desc"><span>Photos, equipment, and description — with a direct message button.</span></div>
         </figcaption>
       </figure>
       <figure class="shot">
         <span class="phone">
-          <img src="screens/home_ru.webp" width="648" height="1275" loading="lazy" decoding="async"
-               data-src-ru="screens/home_ru.webp" data-src-en="screens/home_en.webp"
-               data-alt-ru="Выбор даты и рабочего комплекта" data-alt-en="Date and workstation-kit selection"
-               alt="Выбор даты и рабочего комплекта">
+          <img src="screens/home_en.webp" width="648" height="1275" loading="lazy" decoding="async"
+               alt="Date and workstation-kit selection">
         </span>
         <figcaption>
-          <div class="shot-step">02 · <span data-lang="ru">Бронирование</span><span data-lang="en">Booking</span></div>
-          <div class="shot-title"><span data-lang="ru">Дата и комплект</span><span data-lang="en">Date &amp; kit</span></div>
-          <div class="shot-desc"><span data-lang="ru">Календарь и список комплектов с ценой за 30-минутный слот.</span><span data-lang="en">A calendar and the kits, priced per 30-minute slot.</span></div>
+          <div class="shot-step">02 · <span>Booking</span></div>
+          <div class="shot-title"><span>Date &amp; kit</span></div>
+          <div class="shot-desc"><span>A calendar and the kits, priced per 30-minute slot.</span></div>
         </figcaption>
       </figure>
       <figure class="shot">
         <span class="phone">
-          <img src="screens/slots_ru.webp" width="648" height="1275" loading="lazy" decoding="async"
-               data-src-ru="screens/slots_ru.webp" data-src-en="screens/slots_en.webp"
-               data-alt-ru="Выбор свободных слотов времени" data-alt-en="Free time-slot selection"
-               alt="Выбор свободных слотов времени">
+          <img src="screens/slots_en.webp" width="648" height="1275" loading="lazy" decoding="async"
+               alt="Free time-slot selection">
         </span>
         <figcaption>
-          <div class="shot-step">03 · <span data-lang="ru">Бронирование</span><span data-lang="en">Booking</span></div>
-          <div class="shot-title"><span data-lang="ru">Выбор слотов</span><span data-lang="en">Time slots</span></div>
-          <div class="shot-desc"><span data-lang="ru">Свободные слоты по 30 минут; выбранные подсвечиваются.</span><span data-lang="en">Free 30-minute slots; selected ones highlight.</span></div>
+          <div class="shot-step">03 · <span>Booking</span></div>
+          <div class="shot-title"><span>Time slots</span></div>
+          <div class="shot-desc"><span>Free 30-minute slots; selected ones highlight.</span></div>
         </figcaption>
       </figure>
       <figure class="shot">
         <span class="phone">
-          <img src="screens/confirm_ru.webp" width="648" height="1275" loading="lazy" decoding="async"
-               data-src-ru="screens/confirm_ru.webp" data-src-en="screens/confirm_en.webp"
-               data-alt-ru="Подтверждение брони с итоговой суммой" data-alt-en="Booking confirmation with the total"
-               alt="Подтверждение брони с итоговой суммой">
+          <img src="screens/confirm_en.webp" width="648" height="1275" loading="lazy" decoding="async"
+               alt="Booking confirmation with the total">
         </span>
         <figcaption>
-          <div class="shot-step">04 · <span data-lang="ru">Бронирование</span><span data-lang="en">Booking</span></div>
-          <div class="shot-title"><span data-lang="ru">Подтверждение брони</span><span data-lang="en">Confirmation</span></div>
-          <div class="shot-desc"><span data-lang="ru">Детали, итог и заметка: списание — после подтверждения админом.</span><span data-lang="en">Details, total, and a note: charging happens after admin approval.</span></div>
+          <div class="shot-step">04 · <span>Booking</span></div>
+          <div class="shot-title"><span>Confirmation</span></div>
+          <div class="shot-desc"><span>Details, total, and a note: charging happens after admin approval.</span></div>
         </figcaption>
       </figure>
       <figure class="shot">
         <span class="phone">
-          <img src="screens/profile_ru.webp" width="648" height="1275" loading="lazy" decoding="async"
-               data-src-ru="screens/profile_ru.webp" data-src-en="screens/profile_en.webp"
-               data-alt-ru="Профиль пользователя с балансом" data-alt-en="User profile with balance"
-               alt="Профиль пользователя с балансом">
+          <img src="screens/profile_en.webp" width="648" height="1275" loading="lazy" decoding="async"
+               alt="User profile with balance">
         </span>
         <figcaption>
-          <div class="shot-step">05 · <span data-lang="ru">Аккаунт</span><span data-lang="en">Account</span></div>
-          <div class="shot-title"><span data-lang="ru">Профиль и баланс</span><span data-lang="en">Profile &amp; balance</span></div>
-          <div class="shot-desc"><span data-lang="ru">Внутренний кошелёк, история броней и пополнений.</span><span data-lang="en">The internal wallet with booking and top-up history.</span></div>
+          <div class="shot-step">05 · <span>Account</span></div>
+          <div class="shot-title"><span>Profile &amp; balance</span></div>
+          <div class="shot-desc"><span>The internal wallet with booking and top-up history.</span></div>
         </figcaption>
       </figure>
     </div>
@@ -420,60 +369,60 @@
 
   <!-- ============ ENGINEERING ============ -->
   <section class="reveal">
-    <div class="sec-head"><span class="sec-index">03</span><h2 class="sec-title"><span data-lang="ru">Инженерные решения</span><span data-lang="en">Engineering highlights</span></h2></div>
-    <p class="sec-lead"><span data-lang="ru">Самое важное — то, чего не видно на экранах.</span><span data-lang="en">The part that matters most lives behind the screens.</span></p>
-    <div class="eng-item"><div class="eng-num">01</div><div><h3 class="eng-title"><span data-lang="ru">Два приложения — один бэкенд</span><span data-lang="en">Two apps, one backend</span></h3><p class="eng-desc"><span data-lang="ru">Разделённые клиентское и админское приложения работают поверх единой базы Supabase с доступом по ролям.</span><span data-lang="en">Separate client and admin apps run on a single Supabase backend with role-aware data access.</span></p></div></div>
-    <div class="eng-item"><div class="eng-num">02</div><div><h3 class="eng-title"><span data-lang="ru">Безопасность на уровне строк</span><span data-lang="en">Row-level security</span></h3><p class="eng-desc"><span data-lang="ru">Политики RLS для трёх ролей, устойчивые к рекурсии за счёт SECURITY DEFINER-функции для проверки роли.</span><span data-lang="en">RLS policies for three roles, made recursion-safe with a SECURITY DEFINER role-check function.</span></p></div></div>
-    <div class="eng-item"><div class="eng-num">03</div><div><h3 class="eng-title"><span data-lang="ru">Бизнес-логика в базе данных</span><span data-lang="en">Business logic in the database</span></h3><p class="eng-desc"><span data-lang="ru">Весь жизненный цикл брони — подтверждение, отмена, чек-ин/аут, пересадка, возврат — реализован атомарными функциями на PL/pgSQL, что держит деньги и слоты в согласованном состоянии.</span><span data-lang="en">The entire booking lifecycle — confirm, cancel, check-in/out, transfer, refund — is implemented as atomic PL/pgSQL functions, keeping money and slot state consistent.</span></p></div></div>
-    <div class="eng-item"><div class="eng-num">04</div><div><h3 class="eng-title"><span data-lang="ru">Оплата и кошелёк</span><span data-lang="en">Payments &amp; wallet</span></h3><p class="eng-desc"><span data-lang="ru">Внутренний баланс с онлайн-пополнением через YooKassa (Edge Function + webhook) и полным журналом операций.</span><span data-lang="en">An internal balance with online top-ups via YooKassa (Edge Function + webhook) and a full operations log.</span></p></div></div>
-    <div class="eng-item"><div class="eng-num">05</div><div><h3 class="eng-title"><span data-lang="ru">Вход без пароля</span><span data-lang="en">Passwordless sign-in</span></h3><p class="eng-desc"><span data-lang="ru">Email Magic Link для клиентов и защищённый email-password для администраторов.</span><span data-lang="en">Email Magic Link for customers and secure email-password for admins.</span></p></div></div>
-    <div class="eng-item"><div class="eng-num">06</div><div><h3 class="eng-title"><span data-lang="ru">Многоканальные уведомления</span><span data-lang="en">Multi-channel notifications</span></h3><p class="eng-desc"><span data-lang="ru">Единая система триггеров через Telegram, почту и in-app по всем событиям брони.</span><span data-lang="en">A single trigger system across Telegram, email, and in-app for every booking event.</span></p></div></div>
+    <div class="sec-head"><span class="sec-index">03</span><h2 class="sec-title"><span>Engineering highlights</span></h2></div>
+    <p class="sec-lead"><span>The part that matters most lives behind the screens.</span></p>
+    <div class="eng-item"><div class="eng-num">01</div><div><h3 class="eng-title"><span>Two apps, one backend</span></h3><p class="eng-desc"><span>Separate client and admin apps run on a single Supabase backend with role-aware data access.</span></p></div></div>
+    <div class="eng-item"><div class="eng-num">02</div><div><h3 class="eng-title"><span>Row-level security</span></h3><p class="eng-desc"><span>RLS policies for three roles, made recursion-safe with a SECURITY DEFINER role-check function.</span></p></div></div>
+    <div class="eng-item"><div class="eng-num">03</div><div><h3 class="eng-title"><span>Business logic in the database</span></h3><p class="eng-desc"><span>The entire booking lifecycle — confirm, cancel, check-in/out, transfer, refund — is implemented as atomic PL/pgSQL functions, keeping money and slot state consistent.</span></p></div></div>
+    <div class="eng-item"><div class="eng-num">04</div><div><h3 class="eng-title"><span>Payments &amp; wallet</span></h3><p class="eng-desc"><span>An internal balance with online top-ups via YooKassa (Edge Function + webhook) and a full operations log.</span></p></div></div>
+    <div class="eng-item"><div class="eng-num">05</div><div><h3 class="eng-title"><span>Passwordless sign-in</span></h3><p class="eng-desc"><span>Email Magic Link for customers and secure email-password for admins.</span></p></div></div>
+    <div class="eng-item"><div class="eng-num">06</div><div><h3 class="eng-title"><span>Multi-channel notifications</span></h3><p class="eng-desc"><span>A single trigger system across Telegram, email, and in-app for every booking event.</span></p></div></div>
   </section>
 
   <!-- ============ STACK ============ -->
   <section class="reveal">
-    <div class="sec-head"><span class="sec-index">04</span><h2 class="sec-title"><span data-lang="ru">Технологический стек</span><span data-lang="en">Technology stack</span></h2></div>
+    <div class="sec-head"><span class="sec-index">04</span><h2 class="sec-title"><span>Technology stack</span></h2></div>
     <div class="stack-group">
-      <div class="stack-grouptitle"><span data-lang="ru">Приложения</span><span data-lang="en">Applications</span></div>
+      <div class="stack-grouptitle"><span>Applications</span></div>
       <div class="stack-list">
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">FlutterFlow</div><div class="tech-desc"><span data-lang="ru">Визуальная сборка Flutter-приложений: клиент и админка</span><span data-lang="en">Visually built Flutter apps: client and admin</span></div></div></div>
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Flutter · Dart</div><div class="tech-desc"><span data-lang="ru">Кастомные действия, функции и виджеты</span><span data-lang="en">Custom actions, functions, and widgets</span></div></div></div>
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Android (RuStore) · Web (PWA)</div><div class="tech-desc"><span data-lang="ru">Две целевые платформы из одной кодовой базы</span><span data-lang="en">Two target platforms from one codebase</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">FlutterFlow</div><div class="tech-desc"><span>Visually built Flutter apps: client and admin</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Flutter · Dart</div><div class="tech-desc"><span>Custom actions, functions, and widgets</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Android (RuStore) · Web (PWA)</div><div class="tech-desc"><span>Two target platforms from one codebase</span></div></div></div>
       </div>
     </div>
     <div class="stack-group">
-      <div class="stack-grouptitle"><span data-lang="ru">Бэкенд и данные</span><span data-lang="en">Backend &amp; data</span></div>
+      <div class="stack-grouptitle"><span>Backend &amp; data</span></div>
       <div class="stack-list">
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Supabase</div><div class="tech-desc"><span data-lang="ru">Backend-as-a-Service на PostgreSQL</span><span data-lang="en">Backend-as-a-service on PostgreSQL</span></div></div></div>
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">PostgreSQL</div><div class="tech-desc"><span data-lang="ru">Схема, представления и бизнес-логика на PL/pgSQL</span><span data-lang="en">Schema, views, and business logic in PL/pgSQL</span></div></div></div>
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Row Level Security</div><div class="tech-desc"><span data-lang="ru">Разграничение доступа на уровне строк по ролям</span><span data-lang="en">Row-level, role-based access control</span></div></div></div>
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Supabase Auth</div><div class="tech-desc"><span data-lang="ru">Passwordless Magic Link и email-password</span><span data-lang="en">Passwordless Magic Link and email-password</span></div></div></div>
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Edge Functions · Deno</div><div class="tech-desc"><span data-lang="ru">Серверная логика на Deno и TypeScript</span><span data-lang="en">Server-side logic in Deno and TypeScript</span></div></div></div>
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Supabase Storage</div><div class="tech-desc"><span data-lang="ru">Хранилище файлов и фотографий</span><span data-lang="en">File and photo storage</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Supabase</div><div class="tech-desc"><span>Backend-as-a-service on PostgreSQL</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">PostgreSQL</div><div class="tech-desc"><span>Schema, views, and business logic in PL/pgSQL</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Row Level Security</div><div class="tech-desc"><span>Row-level, role-based access control</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Supabase Auth</div><div class="tech-desc"><span>Passwordless Magic Link and email-password</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Edge Functions · Deno</div><div class="tech-desc"><span>Server-side logic in Deno and TypeScript</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Supabase Storage</div><div class="tech-desc"><span>File and photo storage</span></div></div></div>
       </div>
     </div>
     <div class="stack-group">
-      <div class="stack-grouptitle"><span data-lang="ru">Интеграции</span><span data-lang="en">Integrations</span></div>
+      <div class="stack-grouptitle"><span>Integrations</span></div>
       <div class="stack-list">
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">YooKassa</div><div class="tech-desc"><span data-lang="ru">Приём онлайн-платежей и пополнение баланса</span><span data-lang="en">Online payments and balance top-ups</span></div></div></div>
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Telegram Bot</div><div class="tech-desc"><span data-lang="ru">Уведомления и поддержка</span><span data-lang="en">Notifications and support</span></div></div></div>
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Resend</div><div class="tech-desc"><span data-lang="ru">Транзакционные письма</span><span data-lang="en">Transactional email</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">YooKassa</div><div class="tech-desc"><span>Online payments and balance top-ups</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Telegram Bot</div><div class="tech-desc"><span>Notifications and support</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Resend</div><div class="tech-desc"><span>Transactional email</span></div></div></div>
       </div>
     </div>
     <div class="stack-group">
-      <div class="stack-grouptitle"><span data-lang="ru">Инфраструктура и процесс</span><span data-lang="en">Infrastructure &amp; workflow</span></div>
+      <div class="stack-grouptitle"><span>Infrastructure &amp; workflow</span></div>
       <div class="stack-list">
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Cloudflare</div><div class="tech-desc"><span data-lang="ru">DNS и домен</span><span data-lang="en">DNS and domain</span></div></div></div>
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">RuStore</div><div class="tech-desc"><span data-lang="ru">Дистрибуция Android-приложения</span><span data-lang="en">Android app distribution</span></div></div></div>
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Claude Code · YouGile</div><div class="tech-desc"><span data-lang="ru">AI-ассистированная разработка и трекинг задач</span><span data-lang="en">AI-assisted development and task tracking</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Cloudflare</div><div class="tech-desc"><span>DNS and domain</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">RuStore</div><div class="tech-desc"><span>Android app distribution</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Claude Code · YouGile</div><div class="tech-desc"><span>AI-assisted development and task tracking</span></div></div></div>
       </div>
     </div>
   </section>
 
   <!-- ============ ROLE ============ -->
   <section class="reveal">
-    <div class="sec-head"><span class="sec-index">05</span><h2 class="sec-title"><span data-lang="ru">Моя роль</span><span data-lang="en">My role</span></h2></div>
-    <p class="role-body"><span data-lang="ru">Я вёл проект как <strong>единственный разработчик</strong> — от структуры данных и серверной логики до интерфейсов обоих приложений и интеграций. Бэкграунд — системная инженерия, и к разработке подхожу системно: послойными спринтами, с документацией и переносом архитектурных решений между задачами.</span><span data-lang="en">I led the project as the <strong>sole developer</strong> — from the data model and server logic to the interfaces of both apps and the integrations. My background is in systems engineering, and I build accordingly: in layered sprints, with documentation and architecture decisions carried across tasks.</span></p>
+    <div class="sec-head"><span class="sec-index">05</span><h2 class="sec-title"><span>My role</span></h2></div>
+    <p class="role-body"><span>I led the project as the <strong>sole developer</strong> — from the data model and server logic to the interfaces of both apps and the integrations. My background is in systems engineering, and I build accordingly: in layered sprints, with documentation and architecture decisions carried across tasks.</span></p>
   </section>
 
 </main>
@@ -482,7 +431,7 @@
   <div class="wrap wide">
     <div class="creator">
       <div>
-        <div class="creator-label"><span data-lang="ru">Создатель проекта</span><span data-lang="en">Project by</span></div>
+        <div class="creator-label"><span>Project by</span></div>
         <div class="creator-name" data-creator-name>Danil Makarov</div>
       </div>
       <div class="creator-actions">
@@ -496,8 +445,8 @@
             <span>GitHub</span>
           </a>
         </div>
-        <a class="footer-product" data-product-link href="https://mclasster.ru" target="_blank" rel="noopener noreferrer"><span data-lang="ru">Продукт: mclasster.ru ↗</span><span data-lang="en">Product: mclasster.ru ↗</span></a>
-        <a class="footer-product" href="./"><span data-lang="ru">Портфолио: dmakarov.com</span><span data-lang="en">Portfolio: dmakarov.com</span></a>
+        <a class="footer-product" data-product-link href="https://mclasster.ru" target="_blank" rel="noopener noreferrer"><span>Product: mclasster.ru ↗</span></a>
+        <a class="footer-product" href="./"><span>Portfolio: dmakarov.com</span></a>
       </div>
     </div>
     <div class="colophon">
@@ -532,40 +481,6 @@
     }catch(e){}
   })();
 
-  // --- language toggle (общий ключ dm-lang с главной + подмена картинок) ---
-  (function(){
-    var root = document.documentElement;
-    var titles = {
-      ru: "Master Classter — кейс-стади · " + MC.CREATOR_NAME,
-      en: "Master Classter — case study · " + MC.CREATOR_NAME
-    };
-    function syncImgs(lang){
-      document.querySelectorAll('img[data-src-ru]').forEach(function(img){
-        var s = (lang === 'ru') ? img.dataset.srcRu : img.dataset.srcEn;
-        var a = (lang === 'ru') ? img.dataset.altRu : img.dataset.altEn;
-        if(s && img.getAttribute('src') !== s) img.src = s;
-        if(a) img.alt = a;
-      });
-    }
-    function setLang(lang, persist){
-      root.classList.remove('lang-ru','lang-en');
-      root.classList.add('lang-' + lang);
-      root.lang = lang;
-      document.title = titles[lang];
-      document.querySelectorAll('[data-set-lang]').forEach(function(b){
-        var on = b.dataset.setLang === lang;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', on);
-      });
-      syncImgs(lang);
-      if(persist){ try{ localStorage.setItem('dm-lang', lang); }catch(e){} }
-    }
-    document.querySelectorAll('[data-set-lang]').forEach(function(b){
-      b.addEventListener('click', function(){ setLang(b.dataset.setLang, true); });
-    });
-    // бутстрап в <head> уже выставил класс языка — здесь дотягиваем кнопки/тайтл/картинки
-    setLang(root.lang === 'ru' ? 'ru' : 'en', false);
-  })();
 </script>
 
 <script>
@@ -591,7 +506,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Master Classter — case study",
-  "inLanguage": ["ru","en"],
+  "inLanguage": "en",
   "url": "https://dmakarov.com/master-classter.html",
   "image": "https://dmakarov.com/og-cover-case.png",
   "author": {
