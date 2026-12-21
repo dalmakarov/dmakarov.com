@@ -6,7 +6,7 @@
 
 <!-- ============ SEO ============ -->
 <title>Master Classter — case study · Danil Makarov</title>
-<meta name="description" content="Case study: a workspace-kit booking platform for craft studios, built solo from database schema to store release. FlutterFlow, Supabase, PostgreSQL, YooKassa. By Danil Makarov.">
+<meta name="description" content="Case study: a workspace-kit booking platform for craft studios, built solo from database schema to store release. FlutterFlow, Supabase, PostgreSQL, payment provider integration. By Danil Makarov.">
 <meta name="author" content="Danil Makarov">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://dmakarov.com/master-classter.html">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://dmakarov.com/master-classter.html">
 <meta property="og:title" content="Master Classter — case study · Danil Makarov">
-<meta property="og:description" content="A workspace-kit booking platform for craft studios — built solo, from database schema to release. FlutterFlow · Supabase · PostgreSQL · YooKassa.">
+<meta property="og:description" content="A workspace-kit booking platform for craft studios — built solo, from database schema to release. FlutterFlow · Supabase · PostgreSQL · live payments.">
 <meta property="og:image" content="https://dmakarov.com/og-cover-case.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -194,6 +194,18 @@
   .colophon{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.02em;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 
   /* ============ RESPONSIVE ============ */
+  /* architecture */
+  .arch{display:grid;gap:14px;margin-top:8px}
+  .arch-row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .arch-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .arch-box h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+  .arch-box p{margin:0;color:var(--ink-2);font-size:.95rem;line-height:1.5}
+  .arch-core{border-color:var(--line-strong)}
+  .arch-core ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .arch-core li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem;color:var(--ink-2);line-height:1.45;background:var(--paper)}
+  .arch-core li b{display:block;color:var(--ink);font-weight:600;margin-bottom:3px}
+  .arch-arrow{text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+  @media (max-width:720px){.arch-row,.arch-core ul{grid-template-columns:1fr}}
   @media (max-width:860px){
     .hero-grid{grid-template-columns:1fr;gap:30px}
     .hero-art{order:-1}
@@ -261,7 +273,7 @@
         <div class="meta stagger">
           <span><b>Role:</b> <span>Full-stack (solo)</span></span>
           <span><b>Year:</b> 2026</span>
-          <span><b>Platforms:</b> Android (RuStore) · Web (PWA)</span>
+          <span><b>Platforms:</b> Android (Google Play and a regional store) · Web (PWA)</span>
         </div>
       </div>
       <div class="hero-art stagger">
@@ -284,10 +296,10 @@
       <p><span>This principle is baked into both the interface and the data model. A customer picks a date and a kit, books free 30-minute slots, and pays from an internal balance. An admin manages bookings, sessions, transfers, and refunds through a <strong>separate app</strong>.</span></p>
     </div>
     <div class="stats" style="margin-top:42px">
-      <div class="stat"><div class="stat-num">2</div><div class="stat-lab"><span>apps<br>client + admin</span></div></div>
-      <div class="stat"><div class="stat-num">30<span>+</span></div><div class="stat-lab"><span>SQL migrations</span></div></div>
-      <div class="stat"><div class="stat-num">13</div><div class="stat-lab"><span>PL/pgSQL functions</span></div></div>
-      <div class="stat"><div class="stat-num">3</div><div class="stat-lab"><span>access roles · RLS</span></div></div>
+      <div class="stat"><div class="stat-num">17</div><div class="stat-lab"><span>tables</span></div></div>
+      <div class="stat"><div class="stat-num">36</div><div class="stat-lab"><span>migrations</span></div></div>
+      <div class="stat"><div class="stat-num">35<span>+</span></div><div class="stat-lab"><span>PL/pgSQL functions</span></div></div>
+      <div class="stat"><div class="stat-num">20</div><div class="stat-lab"><span>smoke-test blocks<br>on staging</span></div></div>
     </div>
   </section>
 
@@ -374,20 +386,45 @@
     <div class="eng-item"><div class="eng-num">01</div><div><h3 class="eng-title"><span>Two apps, one backend</span></h3><p class="eng-desc"><span>Separate client and admin apps run on a single Supabase backend with role-aware data access.</span></p></div></div>
     <div class="eng-item"><div class="eng-num">02</div><div><h3 class="eng-title"><span>Row-level security</span></h3><p class="eng-desc"><span>RLS policies for three roles, made recursion-safe with a SECURITY DEFINER role-check function.</span></p></div></div>
     <div class="eng-item"><div class="eng-num">03</div><div><h3 class="eng-title"><span>Business logic in the database</span></h3><p class="eng-desc"><span>The entire booking lifecycle — confirm, cancel, check-in/out, transfer, refund — is implemented as atomic PL/pgSQL functions, keeping money and slot state consistent.</span></p></div></div>
-    <div class="eng-item"><div class="eng-num">04</div><div><h3 class="eng-title"><span>Payments &amp; wallet</span></h3><p class="eng-desc"><span>An internal balance with online top-ups via YooKassa (Edge Function + webhook) and a full operations log.</span></p></div></div>
+    <div class="eng-item"><div class="eng-num">04</div><div><h3 class="eng-title"><span>Payments &amp; wallet</span></h3><p class="eng-desc"><span>An internal balance with online top-ups through a payment provider, live in production: a payment-creation Edge Function with idempotency keys, an idempotent webhook with row locks and amount and currency checks, and a full operations log.</span></p></div></div>
     <div class="eng-item"><div class="eng-num">05</div><div><h3 class="eng-title"><span>Passwordless sign-in</span></h3><p class="eng-desc"><span>Email Magic Link for customers and secure email-password for admins.</span></p></div></div>
     <div class="eng-item"><div class="eng-num">06</div><div><h3 class="eng-title"><span>Multi-channel notifications</span></h3><p class="eng-desc"><span>A single trigger system across Telegram, email, and in-app for every booking event.</span></p></div></div>
   </section>
 
+  <!-- ============ ARCHITECTURE ============ -->
+  <section class="reveal">
+    <div class="sec-head"><span class="sec-index">04</span><h2 class="sec-title"><span>Architecture</span></h2></div>
+    <div class="arch" role="img" aria-label="Architecture: client and admin apps on one Supabase backend; PostgreSQL with RLS and PL/pgSQL booking functions; Edge Functions talk to the payment provider; notifications go to Telegram, email, in-app and push.">
+      <div class="arch-row">
+        <div class="arch-box"><h4>Client app</h4><p>FlutterFlow · Android and PWA. Pick a date and a kit, book 30-minute slots, pay from the balance.</p></div>
+        <div class="arch-box"><h4>Admin app</h4><p>FlutterFlow · separate app. Bookings, sessions, transfers and refunds.</p></div>
+      </div>
+      <div class="arch-arrow">↓ one backend, role-aware access ↓</div>
+      <div class="arch-box arch-core">
+        <h4>Supabase</h4>
+        <ul>
+          <li><b>Auth</b>Magic link for customers, email and password for admins</li>
+          <li><b>PostgreSQL</b>17 tables, 36 migrations, row-level security for 3 roles</li>
+          <li><b>PL/pgSQL</b>35+ functions: confirm, cancel, check-in/out, transfer, refund, charges, audit log</li>
+          <li><b>Edge Functions</b>Payment creation with idempotency keys; payment webhook</li>
+        </ul>
+      </div>
+      <div class="arch-row">
+        <div class="arch-box"><h4>Payment provider</h4><p>Top-ups go out with an idempotency key; the webhook is idempotent, locks the row and checks amount and currency before crediting the balance.</p></div>
+        <div class="arch-box"><h4>Notifications</h4><p>One trigger system for every booking event: Telegram, email, in-app and push.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ STACK ============ -->
   <section class="reveal">
-    <div class="sec-head"><span class="sec-index">04</span><h2 class="sec-title"><span>Technology stack</span></h2></div>
+    <div class="sec-head"><span class="sec-index">05</span><h2 class="sec-title"><span>Technology stack</span></h2></div>
     <div class="stack-group">
       <div class="stack-grouptitle"><span>Applications</span></div>
       <div class="stack-list">
         <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">FlutterFlow</div><div class="tech-desc"><span>Visually built Flutter apps: client and admin</span></div></div></div>
         <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Flutter · Dart</div><div class="tech-desc"><span>Custom actions, functions, and widgets</span></div></div></div>
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Android (RuStore) · Web (PWA)</div><div class="tech-desc"><span>Two target platforms from one codebase</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Android (Google Play and a regional store) · Web (PWA)</div><div class="tech-desc"><span>Two target platforms from one codebase</span></div></div></div>
       </div>
     </div>
     <div class="stack-group">
@@ -404,7 +441,7 @@
     <div class="stack-group">
       <div class="stack-grouptitle"><span>Integrations</span></div>
       <div class="stack-list">
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">YooKassa</div><div class="tech-desc"><span>Online payments and balance top-ups</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Payment provider integration</div><div class="tech-desc"><span>Idempotency keys, idempotent webhook with row locks and amount checks</span></div></div></div>
         <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Telegram Bot</div><div class="tech-desc"><span>Notifications and support</span></div></div></div>
         <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Resend</div><div class="tech-desc"><span>Transactional email</span></div></div></div>
       </div>
@@ -413,7 +450,7 @@
       <div class="stack-grouptitle"><span>Infrastructure &amp; workflow</span></div>
       <div class="stack-list">
         <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Cloudflare</div><div class="tech-desc"><span>DNS and domain</span></div></div></div>
-        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">RuStore</div><div class="tech-desc"><span>Android app distribution</span></div></div></div>
+        <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Regional Android app store</div><div class="tech-desc"><span>Android distribution alongside Google Play</span></div></div></div>
         <div class="tech"><span class="tech-tick"></span><div><div class="tech-name">Claude Code · YouGile</div><div class="tech-desc"><span>AI-assisted development and task tracking</span></div></div></div>
       </div>
     </div>
@@ -421,7 +458,7 @@
 
   <!-- ============ ROLE ============ -->
   <section class="reveal">
-    <div class="sec-head"><span class="sec-index">05</span><h2 class="sec-title"><span>My role</span></h2></div>
+    <div class="sec-head"><span class="sec-index">06</span><h2 class="sec-title"><span>My role</span></h2></div>
     <p class="role-body"><span>I led the project as the <strong>sole developer</strong> — from the data model and server logic to the interfaces of both apps and the integrations. My background is in systems engineering, and I build accordingly: in layered sprints, with documentation and architecture decisions carried across tasks.</span></p>
   </section>
 
@@ -451,7 +488,7 @@
     </div>
     <div class="colophon">
       <span>Master Classter · © <span id="year">2026</span></span>
-      <span>FlutterFlow · Supabase · PostgreSQL · YooKassa · Telegram</span>
+      <span>FlutterFlow · Supabase · PostgreSQL · Edge Functions · Telegram</span>
     </div>
   </div>
 </footer>

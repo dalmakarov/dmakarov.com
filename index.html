@@ -305,6 +305,14 @@
   .ct-link:hover{color:var(--ink);border-color:var(--accent);transform:translateY(-2px)}
   .ct-link svg{width:16px;height:16px;flex-shrink:0}
   #phone-reveal{cursor:pointer;font:inherit;color:var(--ink-2)}
+  .ct-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px);align-items:start;position:relative}
+  @media(max-width:900px){.ct-grid{grid-template-columns:1fr}}
+  .ct-cal{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:700px;position:relative}
+  .ct-cal .ct-cal-host{min-width:300px;height:700px}
+  .ct-cal-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    padding:24px;text-align:center;font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .ct-cal.loaded .ct-cal-fallback{display:none}
+  @media(max-width:560px){.ct-cal{margin-inline:-24px;border-radius:14px}.ct-cal .ct-cal-host{min-width:0}}
 
   /* ============ FOOTER ============ */
   footer{border-top:1px solid var(--line);padding:34px 0}
@@ -338,7 +346,15 @@
   @media(max-width:560px){.wc-facts{grid-template-columns:1fr 1fr}}
   .fact{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
   .fact b{display:block;font-family:var(--display);font-size:1.5rem;line-height:1;color:var(--ink);margin-bottom:5px}
-  .fact span{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);line-height:1.35}
+  .fact span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);line-height:1.35}
+  .wc.featured .wc-facts{padding-top:26px}
+  @media(max-width:900px){.wc.featured .wc-facts{padding-top:6px}}
+  .wc-chips + .wc-chips{padding-top:0}
+  .wc-cover{padding:4px 28px 8px}
+  .wc-cover img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
+  .wc-note{padding:0 28px 10px;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em;text-align:center}
+  .hero-biz{font-family:var(--mono);font-size:13px;color:var(--ink-2);margin:-6px 0 22px;letter-spacing:.01em}
+  .hero-biz b{color:var(--accent);font-weight:500}
 
   /* ============ EXPERIENCE ============ */
   .xp{border-top:1px solid var(--line)}
@@ -400,6 +416,7 @@
             
             <span>Connect it. Keep it running.</span>
           </p>
+          <p class="hero-biz reveal"><b>For businesses:</b> AI agents &amp; automation for the routine that runs your business.</p>
           <p class="hero-lead reveal">
             
             <span>I connect AI agents and LLM workflows to the systems a business already runs, and keep them working in production. Before that, ten years at an IBM enterprise systems integrator: a rollout to 12 regional sites of a national energy company, then the hardest incidents and a 5–6-person team; then delivery at a major bank and a U.S. ML startup. <b>I take a system from spec to a live, monitored integration</b> and explain it to IT, security and business people in their own language.</span>
@@ -489,7 +506,7 @@
               <div class="wc-head">
                 <span class="wc-role"><span>Spec → build → run · 2026</span></span>
                 <h3>Lead Capture</h3>
-                <p class="wc-desc"><span>A service for a U.S. B2B lead-generation agency: replies to outbound email campaigns become labelled leads and booked meetings. Webhook ingestion, deduplication, LLM intent labelling, Slack routing, Calendly reconciliation, fallback polling and monitoring. v0.1 in one week, in production since October 2026.</span></p>
+                <p class="wc-desc"><span>A service for a U.S. B2B lead-generation agency: replies to outbound email campaigns become labelled leads and booked meetings. Webhook ingestion, deduplication, LLM intent labelling, Slack routing, Calendly reconciliation, fallback polling and monitoring. v0.1 live in one week, October 2026.</span></p>
               </div>
               <div class="flow-strip" aria-label="Pipeline">
                 <span class="n">Smartlead replies</span><span class="a">→</span>
@@ -543,13 +560,13 @@
             </span>
           </div>
           <div class="wc-chips">
-            <span class="chip"><b>2</b>&nbsp;<span>apps</span></span>
-            <span class="chip"><b>30+</b>&nbsp;SQL migrations</span>
-            <span class="chip">RLS</span>
-            <span class="chip"><span>wallet + payments</span></span>
+            <span class="chip"><b>17</b>&nbsp;<span>tables</span></span>
+            <span class="chip"><b>35+</b>&nbsp;<span>PL/pgSQL functions</span></span>
+            <span class="chip"><span>live payments</span></span>
+            <span class="chip"><span>Google Play · PWA</span></span>
           </div>
           <div class="wc-foot">
-            <span class="wc-stack">FlutterFlow · Supabase · PostgreSQL · YooKassa · Telegram</span>
+            <span class="wc-stack">FlutterFlow · Supabase · PostgreSQL · Edge Functions · Telegram</span>
             <a class="wc-link" id="case-link" href="./master-classter.html">
               <span>Read the case</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -567,7 +584,7 @@
           <div class="wc-app">
             <img src="screens/wine-compass-icon.webp" width="128" height="128" loading="lazy" decoding="async" alt="Wine Compass app icon">
             <div class="wc-app-meta">
-              <b><span>Live on Google Play</span></b>
+              <b><span>Released on the App Store and Google Play</span></b>
               <span>Food &amp; Drink · 18+ · <span>Jan–Apr 2025</span></span>
             </div>
           </div>
@@ -576,12 +593,66 @@
             <span class="chip">GraphQL&nbsp;<span>(integration)</span></span>
             <span class="chip"><span>camera scan</span></span>
           </div>
+          <div class="wc-shots">
+            <span class="phone p-back">
+              <img src="screens/wc2_en.webp" width="648" height="1408" loading="lazy" decoding="async"
+                   alt="Wine Compass — search and collections (English mockup)">
+            </span>
+            <span class="phone p-front">
+              <img src="screens/wc4_en.webp" width="648" height="1408" loading="lazy" decoding="async"
+                   alt="Wine Compass — wine details (English mockup)">
+            </span>
+          </div>
+          <p class="wc-note">English mockup of the shipped Russian UI</p>
           <div class="wc-foot">
             <span class="wc-stack">Flutter · GraphQL</span>
             <a class="wc-link" id="wine-link" href="https://play.google.com/store/apps/details?id=pavelchinsky.winecompass" target="_blank" rel="noopener noreferrer">
               Google Play
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
+          </div>
+        </article>
+
+        <!-- RoleRadar -->
+        <article class="wc reveal">
+          <div class="wc-head">
+            <span class="wc-role"><span>Own product · 2026</span></span>
+            <h3>RoleRadar</h3>
+            <p class="wc-desc"><span>An AI job-matching service. It checks 185 company career pages every 15 minutes (Greenhouse, Ashby, Lever, Workday and custom sites), scores each match against a resume with an LLM and sends the best ones to a Telegram bot with buttons for the next step. Runs on a Linux server under systemd, with a watchdog that alerts when polling stalls.</span></p>
+          </div>
+          <div class="wc-cover">
+            <img src="screens/roleradar-cover.webp" width="1200" height="900" loading="lazy" decoding="async"
+                 alt="RoleRadar: 185 job boards checked every 15 minutes, LLM-scored against the resume, best matches sent to Telegram">
+          </div>
+          <div class="wc-chips">
+            <span class="chip"><b>185</b>&nbsp;<span>career pages</span></span>
+            <span class="chip"><span>every 15 min</span></span>
+            <span class="chip"><span>LLM scoring</span></span>
+            <span class="chip"><span>watchdog</span></span>
+          </div>
+          <div class="wc-foot">
+            <span class="wc-stack">TypeScript · Node.js · OpenRouter · Telegram Bot API · Linux · systemd · Claude Code</span>
+          </div>
+        </article>
+
+        <!-- n8n lead reply triage -->
+        <article class="wc alt reveal">
+          <div class="wc-head">
+            <span class="wc-role"><span>Demo build · tested on test data</span></span>
+            <h3>Lead reply triage in n8n</h3>
+            <p class="wc-desc"><span>Replies to outbound email arrive by webhook, duplicates are dropped by message ID, and Claude sorts each one into interested, not now, unsubscribe or other. For interested replies Claude drafts an answer, and a person approves it in Slack before anything is sent. Unsubscribes never reach a human queue; failed runs post to Slack.</span></p>
+          </div>
+          <div class="wc-cover">
+            <img src="screens/n8n-triage-cover.webp" width="1200" height="900" loading="lazy" decoding="async"
+                 alt="n8n workflow: webhook, dedup, Claude classification, draft reply, Slack approval">
+          </div>
+          <div class="wc-chips">
+            <span class="chip"><span>human approval in Slack</span></span>
+            <span class="chip"><span>dedup by message ID</span></span>
+            <span class="chip"><span>error workflow</span></span>
+          </div>
+          <div class="wc-foot">
+            <span class="wc-stack">n8n · Claude · Slack</span>
           </div>
         </article>
 
@@ -667,7 +738,7 @@
         <div class="stack-group">
           <div class="stack-gt"><span>AI &amp; integrations</span></div>
           <div class="stack-list">
-            <span class="tech"><i></i>REST APIs</span><span class="tech"><i></i>Webhooks</span><span class="tech"><i></i>trigger.dev</span><span class="tech"><i></i>Supabase</span><span class="tech"><i></i>Vercel</span><span class="tech"><i></i>Slack API</span><span class="tech"><i></i>Calendly</span><span class="tech"><i></i>Smartlead</span><span class="tech"><i></i>Clay</span><span class="tech"><i></i>MCP</span><span class="tech"><i></i>LLM APIs</span><span class="tech"><i></i>OpenRouter</span><span class="tech"><i></i>Claude Code</span><span class="tech"><i></i>Codex</span><span class="tech"><i></i>GitHub Actions</span>
+            <span class="tech"><i></i>REST APIs</span><span class="tech"><i></i>Webhooks</span><span class="tech"><i></i>trigger.dev</span><span class="tech"><i></i>Supabase</span><span class="tech"><i></i>Vercel</span><span class="tech"><i></i>Slack API</span><span class="tech"><i></i>Calendly</span><span class="tech"><i></i>Smartlead</span><span class="tech"><i></i>Clay</span><span class="tech"><i></i>MCP</span><span class="tech"><i></i>LLM APIs</span><span class="tech"><i></i>Claude API</span><span class="tech"><i></i>OpenRouter</span><span class="tech"><i></i>n8n</span><span class="tech"><i></i>Python</span><span class="tech"><i></i>Telegram Bot API</span><span class="tech"><i></i>Claude Code</span><span class="tech"><i></i>Codex</span><span class="tech"><i></i>GitHub Actions</span>
           </div>
         </div>
         <div class="stack-group">
@@ -679,7 +750,7 @@
         <div class="stack-group">
           <div class="stack-gt"><span>Product builds</span></div>
           <div class="stack-list">
-            <span class="tech"><i></i>Flutter</span><span class="tech"><i></i>FlutterFlow</span><span class="tech"><i></i>PL/pgSQL</span><span class="tech"><i></i>RLS</span><span class="tech"><i></i>Edge Functions</span><span class="tech"><i></i>GraphQL</span><span class="tech"><i></i>YooKassa</span><span class="tech"><i></i>Telegram</span>
+            <span class="tech"><i></i>Flutter</span><span class="tech"><i></i>FlutterFlow</span><span class="tech"><i></i>PL/pgSQL</span><span class="tech"><i></i>RLS</span><span class="tech"><i></i>Edge Functions</span><span class="tech"><i></i>GraphQL</span><span class="tech"><i></i>Telegram</span>
           </div>
         </div>
         <div class="stack-group">
@@ -696,9 +767,11 @@
   <section id="contact">
     <div class="wrap">
       <div class="ct-wrap reveal">
+       <div class="ct-grid">
+        <div class="ct-main">
         <div class="ct-kicker"><span>Get in touch</span></div>
         <h2><span>Hiring, or need an integration built?</span></h2>
-        <p class="ct-lead"><span>Open to roles anywhere in the U.S., remote or on-site. I usually reply within a day.</span></p>
+        <p class="ct-lead"><span>Open to roles anywhere in the U.S., remote or on-site, and to projects: AI agents and automation for the routine that runs your business. Pick a time for a call, or write and I'll reply within a day.</span></p>
         <div class="ct-actions">
           <a class="btn btn-primary" id="cta-email-2" href="mailto:hello@dmakarov.com">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 6 9-6"/></svg>
@@ -731,6 +804,15 @@
             <span>Show phone</span>
           </button>
         </div>
+        </div>
+        <div class="ct-cal" id="ct-cal" aria-label="Book a call">
+          <div class="ct-cal-fallback">
+            <span>Loading the calendar…</span>
+            <a class="btn btn-ghost" href="https://calendly.com/dalmakarov/danil-makarov" target="_blank" rel="noopener noreferrer"><span>Open Calendly</span></a>
+          </div>
+          <div class="ct-cal-host" id="cal-widget"></div>
+        </div>
+       </div>
       </div>
     </div>
   </section>
@@ -829,6 +911,43 @@
   })();
 
 
+  // --- Calendly inline widget: грузится при подлёте к #contact, цвета по теме ---
+  (function(){
+    var box = document.getElementById('ct-cal');
+    var host = document.getElementById('cal-widget');
+    if(!box || !host) return;
+    var loading = false;
+    function calUrl(){
+      var light = document.documentElement.getAttribute('data-theme') === 'light';
+      var c = light ? {bg:'f6f5f1', text:'16181c', primary:'4d6b07'} : {bg:'0b0c0f', text:'eef0ee', primary:'c7f23f'};
+      return DM.CALENDLY + '?hide_gdpr_banner=1&hide_landing_page_details=1' +
+        '&background_color=' + c.bg + '&text_color=' + c.text + '&primary_color=' + c.primary;
+    }
+    function render(){
+      if(!window.Calendly) return;
+      host.innerHTML = '';
+      window.Calendly.initInlineWidget({url: calUrl(), parentElement: host});
+      box.classList.add('loaded');
+    }
+    function load(){
+      if(loading) return; loading = true;
+      var sc = document.createElement('script');
+      sc.src = 'https://assets.calendly.com/assets/external/widget.js';
+      sc.async = true;
+      sc.onload = render;
+      document.head.appendChild(sc);
+    }
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){
+        if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); load(); }
+      }, {rootMargin: '600px 0px'});
+      io.observe(box);
+    } else { load(); }
+    // смена темы перерисовывает календарь в новых цветах
+    new MutationObserver(function(){ if(box.classList.contains('loaded')) render(); })
+      .observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  })();
+
   // --- theme toggle ---
   (function(){
     var btn = document.getElementById('theme-btn');
@@ -875,7 +994,7 @@
       "worksFor": { "@type": "Organization", "name": "Yeda" },
       "alumniOf": { "@type": "CollegeOrUniversity", "name": "Russian University of Transport (MIIT)" },
       "knowsLanguage": ["en", "ru"],
-      "knowsAbout": ["AI integration","LLM workflows","Model Context Protocol (MCP)","AI agents","Software implementation","Customer onboarding","System integration","REST API","Webhooks","Workflow automation","Single sign-on","Incident management","Root cause analysis","IBM WebSphere","IBM FileNet","IBM AIX","Linux","Oracle Database","IBM Db2","PostgreSQL","Supabase","Docker","Technical leadership"],
+      "knowsAbout": ["AI integration","LLM workflows","Model Context Protocol (MCP)","AI agents","Claude","n8n","Software implementation","Customer onboarding","System integration","REST API","Webhooks","Workflow automation","Single sign-on","Incident management","Root cause analysis","IBM WebSphere","IBM FileNet","IBM AIX","Linux","Oracle Database","IBM Db2","PostgreSQL","Supabase","Docker","Technical leadership"],
       "sameAs": [
         "https://www.linkedin.com/in/danilmakar",
         "https://github.com/dalmakarov"

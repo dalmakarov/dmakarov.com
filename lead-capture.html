@@ -405,6 +405,7 @@
     <div class="eng-item"><div class="eng-num">03</div><div><h3 class="eng-title"><span>A narrow label set</span></h3><p class="eng-desc"><span>A fixed set of labels instead of free text. Less freedom for the model means fewer mistakes and an easy manual spot-check.</span></p></div></div>
     <div class="eng-item"><div class="eng-num">04</div><div><h3 class="eng-title"><span>Historical backfill</span></h3><p class="eng-desc"><span>The service was run over the accumulated replies before go-live. That surfaced the 36 unanswered leads and gave a quality check of the labelling on real data.</span></p></div></div>
     <div class="eng-item"><div class="eng-num">05</div><div><h3 class="eng-title"><span>Acceptance against the old process</span></h3><p class="eng-desc"><span>The service's output was checked against what the manual process had produced; differences were reviewed one by one. Only then was the manual step removed.</span></p></div></div>
+    <div class="eng-item"><div class="eng-num">06</div><div><h3 class="eng-title"><span>A check before any prompt change</span></h3><p class="eng-desc"><span>Before a prompt change goes live, 100 stored labelled replies run through the model again, three runs per prompt, so a prompt effect is not confused with model variance. A stop rule blocks the deploy if real leads lose their label, and it has blocked one.</span></p></div></div>
   </section>
 
   <!-- ============ STACK ============ -->
